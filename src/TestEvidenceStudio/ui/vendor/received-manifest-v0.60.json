@@ -1,0 +1,500 @@
+{
+  "archiveSha256": "ea00500702ff66cafa2ad56926e141ebefa8c6251b268cf69425771653f1c2a7",
+  "packageJson": {
+    "name": "testevidencelibraries",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+      "@floating-ui/dom": "1.8.0",
+      "animejs": "4.5.0",
+      "dockview-core": "8.10.0",
+      "driver.js": "1.14.0",
+      "fuse.js": "7.5.0",
+      "konva": "10.11.0",
+      "lucide-static": "1.81.0",
+      "motion": "14.14.0",
+      "sortablejs": "1.15.7",
+      "tabulator-tables": "6.7.1",
+      "tom-select": "2.7.0"
+    }
+  },
+  "inventory": [
+    {
+      "name": "@floating-ui/core",
+      "version": "1.8.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/@floating-ui/core/LICENSE"
+      ],
+      "registryIntegrity": "sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==",
+      "resolved": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz"
+    },
+    {
+      "name": "@floating-ui/dom",
+      "version": "1.8.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/@floating-ui/dom/LICENSE"
+      ],
+      "registryIntegrity": "sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==",
+      "resolved": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz"
+    },
+    {
+      "name": "@floating-ui/utils",
+      "version": "0.2.12",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/@floating-ui/utils/LICENSE"
+      ],
+      "registryIntegrity": "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==",
+      "resolved": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz"
+    },
+    {
+      "name": "@orchidjs/sifter",
+      "version": "1.1.0",
+      "license": "Apache-2.0",
+      "licenseFiles": [],
+      "registryIntegrity": "sha512-mYwHCfr736cIWWdhhSZvDbf90AKt2xyrJspKFC3qyIJG1LtrJeJunYEqCGG4Aq2ijENbc4WkOjszcvNaIAS/pQ==",
+      "resolved": "https://registry.npmjs.org/@orchidjs/sifter/-/sifter-1.1.0.tgz"
+    },
+    {
+      "name": "@orchidjs/unicode-variants",
+      "version": "1.2.2",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "node_modules/@orchidjs/unicode-variants/LICENSE"
+      ],
+      "registryIntegrity": "sha512-Tfdm/fa2NN+75KwtkjpdOvUeaBOgZlyo08Ngb3m6UXe4ACPcKlgnX32vAI5lp39tlLdv2tXiRW0PPdbWyM5ieA==",
+      "resolved": "https://registry.npmjs.org/@orchidjs/unicode-variants/-/unicode-variants-1.2.2.tgz"
+    },
+    {
+      "name": "animejs",
+      "version": "4.5.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/animejs/LICENSE.md"
+      ],
+      "registryIntegrity": "sha512-NQimYX+lz8WaXonGS9zVVoviCIAjONeJayxacUditaivYLqyXgGjFKjuyl0aUUhFKm5MriX9ty1TGovNzoJQWA==",
+      "resolved": "https://registry.npmjs.org/animejs/-/animejs-4.5.0.tgz"
+    },
+    {
+      "name": "dockview-core",
+      "version": "8.10.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/dockview-core/LICENCE.md"
+      ],
+      "registryIntegrity": "sha512-11MpSwPbeCDkdHoq5dwG9cdy9Hr0chQ0idsJlUw5CuN0npOUk1MI0Mlt0dRMYHjgE34lmDUbEtRJGimscnveZA==",
+      "resolved": "https://registry.npmjs.org/dockview-core/-/dockview-core-8.10.0.tgz"
+    },
+    {
+      "name": "driver.js",
+      "version": "1.14.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/driver.js/license"
+      ],
+      "registryIntegrity": "sha512-BnCFuNU8QO2rrYiDra43Ortx6D6chqMvEMF1q3fWQfsC3xNyCX4T1P1vZDTXTxGdtcXh2v5r11hxSpNLF3DJVw==",
+      "resolved": "https://registry.npmjs.org/driver.js/-/driver.js-1.14.0.tgz"
+    },
+    {
+      "name": "framer-motion",
+      "version": "14.14.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/framer-motion/LICENSE.md"
+      ],
+      "registryIntegrity": "sha512-fidRX0VzkZdA9OovFiBSzJtt9/jLcJpna78Z+KCqQQZIWoIpN3tOhEXAhhAw/FObUUh+o3Y18yx1F4BP0mVJ8Q==",
+      "resolved": "https://registry.npmjs.org/framer-motion/-/framer-motion-14.14.0.tgz"
+    },
+    {
+      "name": "fuse.js",
+      "version": "7.5.0",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "node_modules/fuse.js/LICENSE"
+      ],
+      "registryIntegrity": "sha512-sQtrEfA+ez/3G0cCZecF70oqpCRttCexYUG4mUrtWL49ULUzUyxokt5kyqwtKzj1270RaKih+hcP3qLcumccow==",
+      "resolved": "https://registry.npmjs.org/fuse.js/-/fuse.js-7.5.0.tgz"
+    },
+    {
+      "name": "konva",
+      "version": "10.11.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/konva/LICENSE"
+      ],
+      "registryIntegrity": "sha512-3Te24Caj6WC0S1YWkhzuU0EnupYm+QTKQ1YDIG396eVUPVVNfhrqmZ+8WHtct8Eb2FKAIqOQSd1Z9bm5s7aMyw==",
+      "resolved": "https://registry.npmjs.org/konva/-/konva-10.11.0.tgz"
+    },
+    {
+      "name": "lucide-static",
+      "version": "1.81.0",
+      "license": "ISC",
+      "licenseFiles": [
+        "node_modules/lucide-static/LICENSE"
+      ],
+      "registryIntegrity": "sha512-/nmIqCSiLOHjt3w9Y0btakes2aaQoVOORovWFPxNqhGNhkhFBwQosB7Nc9CEjULeoHm641O+XsEMC2SndnUmJg==",
+      "resolved": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.81.0.tgz"
+    },
+    {
+      "name": "motion",
+      "version": "14.14.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/motion/LICENSE.md"
+      ],
+      "registryIntegrity": "sha512-a306U6sV5VKq1abtzKiinB+UQjiY88jrsvQzWORP3WPv/DFANyoYVlPbdnmJPMEbusyPXB4GyQJVANaq/pSIYQ==",
+      "resolved": "https://registry.npmjs.org/motion/-/motion-14.14.0.tgz"
+    },
+    {
+      "name": "motion-dom",
+      "version": "14.14.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/motion-dom/LICENSE.md"
+      ],
+      "registryIntegrity": "sha512-IAxcKhYkuQA2W0Tlx1AvVgImfqEoF3/t3IovbPQJlYkefmGsmrXjn967lMII5VmFmLpQEab4+ZkHo/ijJ4Esig==",
+      "resolved": "https://registry.npmjs.org/motion-dom/-/motion-dom-14.14.0.tgz"
+    },
+    {
+      "name": "motion-utils",
+      "version": "14.7.0",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/motion-utils/LICENSE.md"
+      ],
+      "registryIntegrity": "sha512-woO0/Nb7ys75f94fjvQi/6leiHGvZUYkeHUPEZ3vxsV+9OpEVhkxp01x8MlRwX0zt31EqgXsKDAoBoJLC148Tw==",
+      "resolved": "https://registry.npmjs.org/motion-utils/-/motion-utils-14.7.0.tgz"
+    },
+    {
+      "name": "sortablejs",
+      "version": "1.15.7",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/sortablejs/LICENSE"
+      ],
+      "registryIntegrity": "sha512-Kk8wLQPlS+yi1ZEf48a4+fzHa4yxjC30M/Sr2AnQu+f/MPwvvX9XjZ6OWejiz8crBsLwSq8GHqaxaET7u6ux0A==",
+      "resolved": "https://registry.npmjs.org/sortablejs/-/sortablejs-1.15.7.tgz"
+    },
+    {
+      "name": "tabulator-tables",
+      "version": "6.7.1",
+      "license": "MIT",
+      "licenseFiles": [
+        "node_modules/tabulator-tables/LICENSE"
+      ],
+      "registryIntegrity": "sha512-6CMy17XdemQaIdg1BOqD5K6nzF2xoD47eRNiBYJBK+QrLWji7sgukyPjKXYrjRdWLwbGENdUsiAYJrNS3XeUfw==",
+      "resolved": "https://registry.npmjs.org/tabulator-tables/-/tabulator-tables-6.7.1.tgz"
+    },
+    {
+      "name": "tom-select",
+      "version": "2.7.0",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "node_modules/tom-select/LICENSE"
+      ],
+      "registryIntegrity": "sha512-i/iuTfrzYfGPAILfgPdU9/CCSm8XcnomjO2bHjAcFQPV7od0ghVngjaMfB5x5Agkrpe+49/tK6soegrwWyi6Lg==",
+      "resolved": "https://registry.npmjs.org/tom-select/-/tom-select-2.7.0.tgz"
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "licenseFiles": [
+        "node_modules/tslib/LICENSE.txt"
+      ],
+      "registryIntegrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz"
+    }
+  ],
+  "included": [
+    {
+      "package": "animejs",
+      "source": "node_modules/animejs/dist/bundles/anime.umd.min.js",
+      "file": "anime-4.5.0.local.js",
+      "sha256": "8d5b3a58a1f64023a04a4cedeef135a2263b18da04b35177ac13438a0bad033b"
+    },
+    {
+      "package": "sortablejs",
+      "source": "node_modules/sortablejs/Sortable.min.js",
+      "file": "sortable-1.15.7.local.js",
+      "sha256": "bf4241bc73fef7f11c59a283a69fe8051cdd31c6d8ff5a2b9ba219e7831fcf76"
+    },
+    {
+      "package": "@floating-ui/core",
+      "source": "node_modules/@floating-ui/core/dist/floating-ui.core.umd.min.js",
+      "file": "floating-core-1.8.0.local.js",
+      "sha256": "65940d866a6b6d831394a4bbed99ed0a39330bac98b643386d9a2f87a1a1d5da"
+    },
+    {
+      "package": "@floating-ui/dom",
+      "source": "node_modules/@floating-ui/dom/dist/floating-ui.dom.umd.min.js",
+      "file": "floating-dom-1.8.0.local.js",
+      "sha256": "61a46f943c4e99379eaf073447811aec7e8b8f120d2f646316e01b7694bc90a3"
+    },
+    {
+      "package": "fuse.js",
+      "source": "node_modules/fuse.js/dist/fuse.min.cjs",
+      "file": "fuse-7.5.0.local.js",
+      "sha256": "544ef125b4c80b83bd6dc9ac11ed35d7b9b38a189fad261f0871db2294969164",
+      "transformation": "CommonJS wrapper",
+      "outputSha256": "b76e51e94ddb78b5a229e96e7ed1b406167784d6add376a907fcc6a850195e69"
+    },
+    {
+      "package": "driver.js",
+      "source": "node_modules/driver.js/dist/driver.js.iife.js",
+      "file": "driver-1.14.0.local.js",
+      "sha256": "9ef0eb2b57694145f881c225e61c988df73c03da36f3b2b176de744c17cf1e0d"
+    },
+    {
+      "package": "driver.js",
+      "source": "node_modules/driver.js/dist/driver.css",
+      "file": "driver-1.14.0.local.css",
+      "sha256": "9b47907a54c7629054ff09e5fbb7bcd139d672f69efd39df47862f337a3f9a9e"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/clipboard-list.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "d0d5515ca9587b4e81187544015e1b724400b75e3c6aba13e3827b1122a67143"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/clipboard-check.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "3ed9038573117b8306aa20be1581a4687afe7a249ba1183aa45dd9846be06bf9"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-play.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "13e364e00db062af2b760034630db0b73c1a1bbb8bc17a2826b2c3bea0394a05"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/chart-no-axes-column.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "2b81fa45de589628d390e09f96a671b85d0e63687c7c90c9d5fa54e369a5dfc6"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/file-spreadsheet.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "337651d095e36b5d453c9f090623b4e84781a2466507641ffe3c798e9af32f36"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/settings.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "693a3007a8e0d45db498aa81935d71b87a8589c66899f93626aa802df95cf046"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/user-round.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "8ace724fadbe73305617572f7215ff086f6d94bc9a8d34b762fafccaa6ed980e"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/monitor.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "6160b44f70db231a80d3adc4a0ff9bdb4ec17d8eb29a1eed5773e61221311ec6"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/folder.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "1bd0edac8bfcb99de58bef73efd344f64d16b1a0152268550a7506ebf7879ded"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/file-check.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "0bbab6222f95ff57097bf632e81cfaf0898799956a346f1b75db4159aa3a75d4"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/plus.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "a70a754de6da702670de84de88d594dea4cfbcbaf69c99ba6d1b6232e13cffd2"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/chevron-right.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "21a2b84182da1752b390180d4cfa5994be1dfeae092dcd72c7b8cf66b6b45d40"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/chevron-down.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "8f8d0c30c2fbc6325c908ce21ed3870aac9b5960bb934b75dc46e20e4b52e01c"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/chevron-up.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "649e6f99f3eb8ad7bac0e4abb9da83c8106eea48ff3dafd67fa5a742ae435b8e"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-check.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "82c2bfa3db1bac3f334328abfabae30dbfff08cf9cbd24b2e2d8e55b324f6f59"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-x.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "c3da97f29df3955cb3e4a009dcec107809a9c1e7ddddcd94a6818f3dae456011"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-dashed.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "1617d5657f4663abc81d634a043d81a024ac8a0df980688d581a34ffcbcce630"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-pause.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "cd1f035f8c9bd29b1efb7b74f4e487229c897ced9cd84e39667d5b14c390740f"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-minus.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "6c08fbcc87561855a1404a979435e2144a9755d565ea899803c8e0fc15fd044b"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-alert.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "794f219130b68501545281cea2262a30ff5b62a3f59826a3d123ad839c67e574"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/circle-help.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "b69a3f3a9fbf1ad2a03fb1420dcbd089233947be54513448739bad1ec3859290"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/camera.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "8bde403c64a4ea8f54161c032bb08d2a0d090efe97065d9a15a5b05a0b32debf"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/arrow-right.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "e7a2c751a718de44bac86b07b524927e355fdc32d5adc0eda4e0c47aa73c513c"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/arrow-left.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "8548eac4259f32a7cf65144bcf2aac910c9b07501caed9385f8f73f9024a17dc"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/info.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "a9d5dbcdb9ebb98a78eed8932cdc9a9b67101b6b6c877880f7fcba85b326039c"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/pencil.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "14e8660fc07e5b749126666442a98edf41c56c6130114d8c19d0080dcb24a191"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/download.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "bcc8ca04a6295ce8be871dbadd4e0806d8ddba07c3f723a99c07f1c67786797c"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/x.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "438bec62dcfb931ca339679a2433401624556f1687494027491e6768b8b2cb99"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/check.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "80d6fcda0a747a123d51beb791970891160ae38e1328e66c791aca6397f61d8d"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/house.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "24dd937604a5b271f5ca660e979cd3069f4a07f3a604ca9247839fd8dbe350f9"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/workflow.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "d1a1dec75f4bddd67bd4b454946bbf26e809e7dec20fa1e9214e66444043ccee"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/icons/image.svg",
+      "file": "lucide-icons-1.81.0.local.js",
+      "sha256": "1ae19e2452595a966cdc465ab80ffbc91e75709dac63ee2fb5121a4405394bc6"
+    },
+    {
+      "package": "@floating-ui/core",
+      "source": "node_modules/@floating-ui/core/LICENSE",
+      "file": "LICENSE-floating-ui-core.txt",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "package": "@floating-ui/dom",
+      "source": "node_modules/@floating-ui/dom/LICENSE",
+      "file": "LICENSE-floating-ui-dom.txt",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "package": "animejs",
+      "source": "node_modules/animejs/LICENSE.md",
+      "file": "LICENSE-animejs.txt",
+      "sha256": "3f3e835a9952cfc2a6ca836fb95b3257c981f24fa3ef51249055acb09931897b"
+    },
+    {
+      "package": "driver.js",
+      "source": "node_modules/driver.js/license",
+      "file": "LICENSE-driver.js.txt",
+      "sha256": "ec3ce3a08736fefd6a03a6d5b52b0705e6919fe06de9d7bd3fb63dcfb492d76d"
+    },
+    {
+      "package": "fuse.js",
+      "source": "node_modules/fuse.js/LICENSE",
+      "file": "LICENSE-fuse.js.txt",
+      "sha256": "cc807e3caa26cdee316bab2ff6fdb508a2f619b74959fe59e513ef6e61635ebe"
+    },
+    {
+      "package": "lucide-static",
+      "source": "node_modules/lucide-static/LICENSE",
+      "file": "LICENSE-lucide-static.txt",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "package": "sortablejs",
+      "source": "node_modules/sortablejs/LICENSE",
+      "file": "LICENSE-sortablejs.txt",
+      "sha256": "e94dfc31e800d169257569db270457c9f028440c9ccae41e7eb78b2db18f1298"
+    }
+  ],
+  "note": "Received node_modules snapshot; lockfile metadata checked, original tarball SRI cannot be revalidated from extracted files."
+}

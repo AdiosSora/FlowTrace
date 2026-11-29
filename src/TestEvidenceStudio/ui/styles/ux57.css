@@ -1,0 +1,84 @@
+/* v0.75 段階2: この行と最後の閉じ括弧で、ファイル全体を legacy 層に入れる（層の順番は styles/layers75.css） */
+@layer legacy {
+/* Floating controls over the actual canvas; reserve only scrollable end-space for access. */
+.shell54 .diagramCanvas32[data-float57]{position:relative;isolation:isolate}
+.shell54 .diagramCanvas32[data-float57] .diagram31{padding-bottom:var(--safe57,0px)!important;scrollbar-gutter:stable}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54{position:relative!important;order:1;align-self:stretch;margin:4px 0 0!important;width:auto;max-width:100%;min-width:0;z-index:22;background:white!important;box-shadow:none!important;flex:none;justify-content:flex-start;flex-wrap:wrap!important}
+/* One real toolbar: route controls are moved, not cloned. Only branch results float separately. */
+.shell54 .diagramCanvas32[data-float57] .floatingTools54>#routeTools42{position:static!important;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;margin:0!important;padding:0 3px!important;min-width:0;max-width:100%;width:max-content;border:0;border-inline-start:1px solid #d7dee7;border-radius:0;background:transparent!important;box-shadow:none!important;flex:0 1 auto}
+.shell54 .diagramCanvas32[data-float57] #routeTools42>select{font-size:12px;min-height:30px;max-width:145px;padding:3px 4px}
+.shell54 .diagramCanvas32[data-float57] #routeTools42>button{font-size:11px;min-height:30px;padding:3px 5px;white-space:nowrap}
+.shell54 .diagramCanvas32[data-float57] #traceHint45{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.shell54 .diagramCanvas32[data-float57]>.routeStatus65{position:absolute;left:12px;top:12px;z-index:18;pointer-events:none;max-width:min(54%,500px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fffE;border:1px solid #d5dfe9;border-radius:5px;padding:4px 8px;color:#35556d;font-size:12px;line-height:1.35;box-shadow:0 1px 4px #24344b12}
+.diagramCanvas32:not([data-mode53=test])>.routeStatus65,.diagramCanvas32.focus57>.routeStatus65{display:none!important}
+.shell54 .diagramCanvas32[data-float57] #routeChoices42:not(:empty){position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(780px,var(--branchWidth65,600px));max-width:none;box-shadow:0 4px 18px #24344b26;z-index:2}
+/* Avoid reserving a second row; branch panel is an independent transient overlay. */
+.shell54 .diagramCanvas32[data-float57] .floatingTools54{overflow:visible!important}
+.shell54 .diagramCanvas32[data-float57]>.legend34{order:2;font-size:11px;line-height:1.35;white-space:normal;overflow:visible;flex:none;margin:2px 0!important}
+.shell54 .diagramCanvas32[data-float57]>.graphExtras43{order:4;min-height:0;flex:none}
+#foldBranch57,#sizeBranch57{order:-1;white-space:nowrap;font-size:11px!important;min-height:26px!important;padding:2px 6px!important}
+#routeTools42.foldBranch57 #routeChoices42{display:none!important}
+.diagramPage39 #routeTools42.largeBranch57 #routeChoices42:not(:empty){height:clamp(205px,39vh,370px)}
+.shell54 .diagramCanvas32[data-float57].focus57>.floatingTools54{display:none!important}
+.restoreTools57,.restoreFlow57{position:absolute;top:8px;left:9px;z-index:25;box-shadow:0 2px 8px #24344b22;background:#fff!important}
+.restoreTools57[hidden],.restoreFlow57[hidden],#foldBranch57[hidden],#sizeBranch57[hidden],.zoomTools57[hidden]{display:none!important}
+.shell54 .diagramCanvas32[data-float57]>.miniOverlay45{z-index:20;top:10px!important;right:22px!important}
+.diagramCanvas32[data-float57] .menuBody44:not([data-floating62]),.diagramCanvas32[data-float57] .menuBody53:not([data-floating62]){top:auto;bottom:calc(100% + 5px);max-height:min(42vh,320px)}
+.diagramCanvas32[data-float57] [data-floating62]{bottom:auto!important;right:auto!important;z-index:130!important}
+/* Flow and ER: same canvas/overlay contract, no footer row. */
+.assetBody31[data-flow-float57]{position:relative;isolation:isolate}
+.assetBody31[data-flow-float57]>.flowTools44{position:relative!important;order:1;width:auto;max-width:none;min-width:0;z-index:22;margin:4px 0 0!important;background:#fff!important;box-shadow:none;border-radius:6px;padding:3px 6px!important;gap:4px!important;flex-wrap:wrap!important}
+.assetBody31[data-flow-float57] .laneScroll31{padding-bottom:var(--safe57,0px)!important;scrollbar-gutter:stable}
+.assetBody31.flowFocus57>.flowTools44{display:none!important}
+.assetBody31[data-flow-float57] .flowTools44 .menuBody44,.assetBody31[data-flow-float57] .flowList44>.assetCards31,.assetBody31[data-flow-float57] .optionFilter47{top:auto;bottom:calc(100% + 4px)}
+.assetBody31[data-flow-float57] .flowLabel44{display:none}
+.zoomTools57{display:inline-flex;align-items:center;gap:3px;flex:none;white-space:nowrap}.zoomTools57 button{min-height:28px;padding:3px 6px}.zoomLabel57{font-size:12px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.erArea49[data-float57]{position:relative;isolation:isolate;grid-template-rows:minmax(0,1fr) auto}
+.erArea49[data-float57] .erCanvas49{padding-bottom:var(--safe57,0px);scrollbar-gutter:stable;overscroll-behavior:contain;cursor:grab}
+.erArea49[data-float57] .erTools57{position:relative;grid-column:1/-1;grid-row:2;order:1;z-index:22;background:#fff;border:1px solid #d5dde6;border-radius:6px;padding:3px 6px;margin:0;gap:4px;flex-wrap:wrap}
+.erTools57 input[type=search]{flex:1 1 140px;min-width:80px;max-width:none!important}.erArea49.erFold57{grid-template-columns:minmax(0,1fr)}.erArea49.erFold57>.erDetail49{display:none}.erArea49.erFocus57>.erTools57{display:none}
+/* Bulk actions only when selected; not another permanent row. */
+#bulk41[hidden]{display:none!important}
+@media(max-width:1100px){.shell54 .diagramCanvas32[data-float57]>.floatingTools54{gap:2px!important;padding:4px!important}.floatingTools54 .glyph54{min-width:34px;min-height:34px!important}.floatingTools54 .graphModes53 .glyph54{min-width:38px}.assetBody31[data-flow-float57] .flowCount44{display:none}}
+@media(max-width:760px){.erArea49[data-float57]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(120px,.55fr) auto}.erArea49[data-float57].erFold57{grid-template-rows:minmax(0,1fr) auto}.erArea49[data-float57] .erTools57{grid-row:auto}}
+
+/* Compact zoom reset has a distinct label from the live value. */
+.zoomTools57 button[aria-label="等倍表示"]{font-size:11px}
+
+.tableStage57{position:relative;min-width:0;isolation:isolate}.tableStage57>.bulk41{position:absolute;bottom:7px;left:8px;right:20px;z-index:4;background:white;border:1px solid #c8d3e1;border-radius:8px;padding:6px;margin:0;box-shadow:0 3px 12px #24344b22}.tableStage57:has(.bulk41:not([hidden]))>.tableScroll41{padding-bottom:70px}.tableStage57 .bulk41 input{min-width:90px}.tableStage57 .bulk41 button{white-space:nowrap}
+
+/* Extra scroll range only when pointer anchoring reaches a boundary. */
+.shell54 .diagramCanvas32[data-float57] .diagram31,.erArea49[data-float57] .erCanvas49{padding-left:var(--anchorLeft57,0px)!important;padding-right:var(--anchorRight57,0px)!important;padding-top:var(--anchorTop57,0px)!important;padding-bottom:calc(var(--safe57,0px) + var(--anchorBottom57,0px))!important;overflow-anchor:none}
+
+/* Narrow canvases: retain accessible names, compact only controls that have actual SVG icons. */
+.diagramCanvas32[data-compact65=true] .floatingTools54 .glyph54{padding:3px 4px!important;min-width:30px!important}
+.diagramCanvas32[data-compact65=true] .floatingTools54 .graphModes53 .glyph54{min-width:36px!important}
+.diagramCanvas32[data-compact65=true] #routeTools42>select{max-width:118px}
+.diagramCanvas32[data-compact65=true] #routeTools42>button:not(#routeAdd42):not(#foldBranch57):not(#sizeBranch57):has(svg),.diagramCanvas32[data-compact65=true] .foldTools57:has(svg){font-size:0!important;gap:0!important;padding:4px!important;min-width:30px}
+.diagramCanvas32[data-compact65=true] #routeTools42>button:not(#routeAdd42):not(#foldBranch57):not(#sizeBranch57):has(svg) svg,.diagramCanvas32[data-compact65=true] .foldTools57:has(svg) svg{width:16px;height:16px}
+.diagramCanvas32[data-compact65=true] #routeAdd42{font-size:11px!important;min-width:0}
+
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54 :is(.glyph54,.glyph54:hover){flex-direction:row;gap:4px;min-width:28px!important;font-size:12px}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54>button,.shell54 .diagramCanvas32[data-float57]>.floatingTools54 #routeTools42>button{height:35px;min-height:35px!important;padding:0 6px!important;white-space:nowrap}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54>details>summary{box-sizing:border-box;height:35px;min-height:35px!important;padding:0 6px!important;display:flex;align-items:center;white-space:nowrap}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54 .graphModes53{padding:1px!important}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54 .graphModes53>button{height:30px;min-height:30px!important;min-width:40px!important;padding:0 7px!important}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54 .toolLabel54{font-size:12px}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54 .glyph54 svg{width:16px;height:16px}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54 #routeTools42>select{min-height:28px;height:28px}
+.floatingTools54 .graphModes53 .glyph54>svg,.floatingTools54>details>summary.glyph54>svg,.floatingTools54>:is(.toggle44,#editScreen49,#graphToFlow71).glyph54>svg{display:none!important}
+.floatingTools54>details>summary>.toolLabel54::after{content:" ▾";color:#6b7787}
+.shell54 .diagramCanvas32[data-float57]>.floatingTools54>:is([data-zoom32=out],.editMenu44,.connectMenu75,.toggle44){margin-inline-start:3px;box-shadow:-4px 0 0 -3px #c3ced9!important}
+.assetBody31[data-flow-float57]>.flowTools44 .ts-wrapper{flex:0 1 180px!important;min-width:150px!important;font-size:12px}
+.assetBody31[data-flow-float57]>.flowTools44 .ts-control{min-height:28px;height:28px;padding:2px 8px;white-space:nowrap;overflow:hidden;flex-wrap:nowrap}
+.assetBody31[data-flow-float57]>.flowTools44 :is(select,#flowDensity65){min-height:28px;height:28px;padding-block:0}
+.assetBody31[data-flow-float57]>.flowTools44>details>summary{box-sizing:border-box;height:35px;min-height:35px!important;padding:0 6px!important;display:flex;align-items:center;white-space:nowrap}
+.assetBody31[data-flow-float57]>.flowTools44 :is(#openFlowBuilder71,#editFlowBuilder71,.optionTrigger47,.flowView55 button,.zoomTools57 button){box-sizing:border-box;height:35px;min-height:35px!important;min-width:28px!important;padding:0 6px!important;gap:3px;font-size:12px;white-space:nowrap}
+.assetBody31[data-flow-float57]>.flowTools44 .flowView55 button>svg{display:none}
+.assetBody31[data-flow-float57]>.flowTools44 :is(.flowCount44,summary,.zoomLabel57){font-size:12px;white-space:nowrap}
+.assetBody31[data-flow-float57]>.flowTools44 .zoomTools57{margin:0;gap:2px}
+.assetBody31[data-flow-float57]>.flowTools44 .ts-wrapper{margin:0!important;height:28px;min-height:0!important}
+.erArea49[data-float57] .erTools57 :is(button,input[type=file]){box-sizing:border-box;height:30px;min-height:30px!important;margin:0;font-size:12px}
+.erArea49[data-float57] .erTools57 input[type=file]{flex:1 1 240px;min-width:0;padding-block:3px}
+
+} /* @layer legacy */

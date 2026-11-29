@@ -1,0 +1,2147 @@
+{
+ "project": "FlowTrace サンプル・植物の観察記録",
+ "scenarios": [
+  {
+   "id": "id-1795966882246-ma4zxvpp6f",
+   "no": 1,
+   "name": "庭の花を書きとめて年ごとに見返す（サンプル）",
+   "pre": "見取り図に「ひだまりの庭（架空）」の区画がある",
+   "data": "東の花壇 ／ 仮の呼び名「青いベル」 ／ うす紫",
+   "actors": [
+    {
+     "id": "id-1795966882247-stpbr1eqlcd",
+     "name": "観察する人",
+     "n": 1,
+     "next": 2,
+     "children": [
+      {
+       "id": "id-1795966882247-ek0k51gknom",
+       "name": "庭の見取り図画面",
+       "n": 1,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-akskn6qxc26",
+         "name": "区画を指定",
+         "n": 1,
+         "next": 1,
+         "children": [
+          {
+           "id": "id-1795966882247-hxn5l6m8zvl",
+           "n": 1,
+           "name": "指定した区画の名前が見出しに出ている",
+           "condition": "",
+           "action": "見取り図で花が咲いた区画を指定する",
+           "expected": [
+            {
+             "id": "id-1795966882247-2lt3poamcok",
+             "text": "指定した区画の名前が見出しに出ている",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-qm46rjk16o"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "指定した区画の名前が見出しに出ている",
+             "operation": "見取り図で花が咲いた区画を指定する",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "85b244e1-c06b-4f7b-b9d8-3a86f0aa4e27",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "id-1795966882247-6mpbnsod4xl",
+       "name": "観察カード作成画面",
+       "n": 2,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-qqtvo78tw5",
+         "name": "花を書きとめる",
+         "n": 1,
+         "next": 1,
+         "children": [
+          {
+           "id": "id-1795966882247-c3jqd22ah16",
+           "n": 1,
+           "name": "保存したカードを開き直しても同じ内容が読める",
+           "condition": "",
+           "action": "呼び名と花の色、気づいたことを書いて保存する",
+           "expected": [
+            {
+             "id": "id-1795966882247-q6h91o6calp",
+             "text": "保存したカードを開き直しても同じ内容が読める",
+             "result": "",
+             "links": []
+            },
+            {
+             "id": "id-1795966882247-wkj3o6z88g",
+             "text": "花の色が選んだ色の名前で示される",
+             "result": "",
+             "links": []
+            },
+            {
+             "id": "id-1795966882247-6mmnfu1e6me",
+             "text": "呼び名が仮のものだと分かる印が付く",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-550xxxsvgj7"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "保存したカードを開き直しても同じ内容が読める",
+             "operation": "呼び名と花の色、気づいたことを書いて保存する",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            },
+            {
+             "check": "花の色が選んだ色の名前で示される",
+             "operation": "呼び名と花の色、気づいたことを書いて保存する",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": true,
+             "guide25": ""
+            },
+            {
+             "check": "呼び名が仮のものだと分かる印が付く",
+             "operation": "呼び名と花の色、気づいたことを書いて保存する",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": true,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "2c79abd2-cf6f-4f45-9154-3470b3138f7b",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "id-1795966882247-jdrzjipzmmn",
+     "name": "システム",
+     "n": 2,
+     "next": 2,
+     "children": [
+      {
+       "id": "id-1795966882247-yz3pnbchpun",
+       "name": "天気情報サービス",
+       "n": 1,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-l8echr2bxx",
+         "name": "空模様の受け取り",
+         "n": 1,
+         "next": 1,
+         "children": [
+          {
+           "id": "id-1795966882247-iyc995rl8g",
+           "n": 1,
+           "name": "受け取った日付と空模様が記録の行に残る",
+           "condition": "",
+           "action": "観察した日の空模様を受け取る",
+           "expected": [
+            {
+             "id": "id-1795966882247-6p57hji8732",
+             "text": "受け取った日付と空模様が記録の行に残る",
+             "result": "",
+             "links": []
+            },
+            {
+             "id": "id-1795966882247-zve5tb40qi",
+             "text": "受け取れなかった日は、そのことが行から読める",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-t1i71rx5wv"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "受け取った日付と空模様が記録の行に残る",
+             "operation": "観察した日の空模様を受け取る",
+             "kind": "text",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            },
+            {
+             "check": "受け取れなかった日は、そのことが行から読める",
+             "operation": "観察した日の空模様を受け取る",
+             "kind": "text",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": true,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "dfc6c6c7-490b-4336-9527-e82d33898811",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "id-1795966882247-kare2q5a1ns",
+       "name": "写真の整理バッチ",
+       "n": 2,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-u92f19g05df",
+         "name": "撮影順の整理",
+         "n": 1,
+         "next": 1,
+         "children": [
+          {
+           "id": "id-1795966882247-rg4bdoo8esh",
+           "n": 1,
+           "name": "整理した枚数と対象のカード番号がログで分かる",
+           "condition": "",
+           "action": "添えた写真を撮影した順に整理する",
+           "expected": [
+            {
+             "id": "id-1795966882247-dmkfumk9iba",
+             "text": "整理した枚数と対象のカード番号がログで分かる",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-rihktolq1x"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "整理した枚数と対象のカード番号がログで分かる",
+             "operation": "添えた写真を撮影した順に整理する",
+             "kind": "text",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "5cfc1e27-30bf-4c45-aa4c-8b0a43b251a3",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "id-1795966882247-061fo8pgc48f",
+     "name": "一緒に調べる人",
+     "n": 3,
+     "next": 2,
+     "children": [
+      {
+       "id": "id-1795966882247-8n373lzimw6",
+       "name": "似た植物の候補画面",
+       "n": 1,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-ikcxv5e0km",
+         "name": "候補の見くらべ",
+         "n": 1,
+         "next": 1,
+         "children": [
+          {
+           "id": "id-1795966882247-do2cjstmhc5",
+           "n": 1,
+           "name": "書き足した内容に書いた人の名前が付く",
+           "condition": "",
+           "action": "候補の写真を横に置いて、似ている点と違う点を書き足す",
+           "expected": [
+            {
+             "id": "id-1795966882247-ksytbah8ez",
+             "text": "書き足した内容に書いた人の名前が付く",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-mb2gn5gtr69"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "書き足した内容に書いた人の名前が付く",
+             "operation": "候補の写真を横に置いて、似ている点と違う点を書き足す",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "3332d4d1-d9fd-4acb-b3b7-de913b512e71",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "id-1795966882247-5aaqi2w88ny",
+       "name": "植物名の手がかりテーブル",
+       "n": 2,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-p2k0qa8muf",
+         "name": "手がかりの控え",
+         "n": 1,
+         "next": 1,
+         "children": [
+          {
+           "id": "id-1795966882247-6n1plg3tk2y",
+           "n": 1,
+           "name": "書き足した手がかりが一件ずつ別の行にある",
+           "condition": "",
+           "action": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+           "expected": [
+            {
+             "id": "id-1795966882247-nbmobwqypv",
+             "text": "書き足した手がかりが一件ずつ別の行にある",
+             "result": "",
+             "links": []
+            },
+            {
+             "id": "id-1795966882247-kw6z9snch38",
+             "text": "元の呼び名の行は書き換わっていない",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-i1inm1bzwee"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "書き足した手がかりが一件ずつ別の行にある",
+             "operation": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+             "kind": "table",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            },
+            {
+             "check": "元の呼び名の行は書き換わっていない",
+             "operation": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+             "kind": "table",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": true,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "b02aa62c-b04e-4769-8b9f-465325ace391",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "id-1795966882247-0k3qun1v6ge",
+     "name": "まとめる人",
+     "n": 4,
+     "next": 2,
+     "children": [
+      {
+       "id": "id-1795966882247-geyhw6iymy9",
+       "name": "開花日の並べ直しバッチ",
+       "n": 1,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-4487e89qyc7",
+         "name": "日付順の作り直し",
+         "n": 1,
+         "next": 1,
+         "children": [
+          {
+           "id": "id-1795966882247-214mfclubib",
+           "n": 1,
+           "name": "同じ日の記録も抜けずに処理件数へ数えられている",
+           "condition": "",
+           "action": "一年分の開花日を並べ直す処理を動かす",
+           "expected": [
+            {
+             "id": "id-1795966882247-b1zeibusx9",
+             "text": "同じ日の記録も抜けずに処理件数へ数えられている",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-pfbhwa0fuim"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "同じ日の記録も抜けずに処理件数へ数えられている",
+             "operation": "一年分の開花日を並べ直す処理を動かす",
+             "kind": "text",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "d052855a-770a-46b3-9332-f8a65be12cce",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "id-1795966882247-6zobanf70ds",
+       "name": "季節の移り変わり画面",
+       "n": 2,
+       "next": 1,
+       "children": [
+        {
+         "id": "id-1795966882247-88ss1iuo3bg",
+         "name": "年をまたぐ見返し",
+         "n": 1,
+         "next": 2,
+         "children": [
+          {
+           "id": "id-1795966882247-x6n8s828j9o",
+           "n": 1,
+           "name": "切り替えた年の写真だけが並ぶ",
+           "condition": "",
+           "action": "同じ区画について、今年と前の年を切り替えて見る",
+           "expected": [
+            {
+             "id": "id-1795966882247-rv69z8gptt",
+             "text": "切り替えた年の写真だけが並ぶ",
+             "result": "",
+             "links": []
+            },
+            {
+             "id": "id-1795966882247-o1fk86pm1cn",
+             "text": "記録がない月は空欄のまま残る",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-wv7qn5zlotm"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "切り替えた年の写真だけが並ぶ",
+             "operation": "同じ区画について、今年と前の年を切り替えて見る",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            },
+            {
+             "check": "記録がない月は空欄のまま残る",
+             "operation": "同じ区画について、今年と前の年を切り替えて見る",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": true,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "14ae0637-d808-496d-9582-02c0166c3211",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          },
+          {
+           "id": "id-1795966882247-8r1sbscr81f",
+           "n": 2,
+           "name": "選んだ記録の件数としおりに載った件数が同じ",
+           "condition": "",
+           "action": "残したい記録を選んで観察しおりにする",
+           "expected": [
+            {
+             "id": "id-1795966882247-t00f9nu6ngl",
+             "text": "選んだ記録の件数としおりに載った件数が同じ",
+             "result": "",
+             "links": []
+            }
+           ],
+           "views": [],
+           "method": "画面確認",
+           "category": "自由確認",
+           "dbMode": "登録結果",
+           "phases": [
+            {
+             "name": "結果確認",
+             "required": true,
+             "kind": "any",
+             "db": "",
+             "table": "",
+             "sql": "",
+             "id": "id-1795966882247-mnf08is5wg"
+            }
+           ],
+           "phase": 0,
+           "min": 1,
+           "shots": [],
+           "serial": 0,
+           "run": 1,
+           "history": [],
+           "pairs": [],
+           "common28": {
+            "pre": "",
+            "environment": "結合試験環境（サンプル）",
+            "data": ""
+           },
+           "source31": {
+            "id": "flowGarden",
+            "type": "flow",
+            "changeId": "chgPalette",
+            "at": "2026-11-29T15:41:22.247Z"
+           },
+           "steps23": [
+            {
+             "check": "選んだ記録の件数としおりに載った件数が同じ",
+             "operation": "残したい記録を選んで観察しおりにする",
+             "kind": "image",
+             "phase": -1,
+             "phaseName": "",
+             "sameOperation24": false,
+             "guide25": ""
+            }
+           ],
+           "compare": null,
+           "uuid71": "38996681-9759-44be-b43a-aa6e99808823",
+           "updatedAt71": "2026-11-29T15:41:22.248Z",
+           "updatedBy71": "ローカル端末"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "order": [
+    "id-1795966882247-hxn5l6m8zvl",
+    "id-1795966882247-c3jqd22ah16",
+    "id-1795966882247-iyc995rl8g",
+    "id-1795966882247-rg4bdoo8esh",
+    "id-1795966882247-do2cjstmhc5",
+    "id-1795966882247-6n1plg3tk2y",
+    "id-1795966882247-214mfclubib",
+    "id-1795966882247-x6n8s828j9o",
+    "id-1795966882247-8r1sbscr81f"
+   ],
+   "targets": {},
+   "nextActor": 4,
+   "uuid71": "8ba60989-ef46-4806-a89c-21abdeebd0eb",
+   "updatedAt71": "2026-11-29T15:41:22.248Z",
+   "updatedBy71": "ローカル端末"
+  }
+ ],
+ "nextScenario": 1,
+ "starter42": "id-1795966882246-ma4zxvpp6f",
+ "tester": "",
+ "author": "",
+ "work": "結合試験",
+ "feedback": [],
+ "seq": 0,
+ "customTemplates": {},
+ "dismiss25": true,
+ "assets31": {
+  "version": 1,
+  "nodes": [
+   {
+    "id": "q1",
+    "target": "庭の見取り図画面",
+    "feature": "区画を指定",
+    "group": "記録する",
+    "type": "画面",
+    "uuid71": "67def19b-0928-4827-a82c-2b7ef1c81092",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q2",
+    "target": "観察カード作成画面",
+    "feature": "花を書きとめる",
+    "group": "記録する",
+    "type": "画面",
+    "uuid71": "66afd118-0310-476f-9683-4e7dc21569e5",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q3",
+    "target": "観察記録テーブル",
+    "feature": "保存内容",
+    "group": "記録する",
+    "type": "DB",
+    "uuid71": "b2819871-b1ac-4e59-b8c1-6f7899d3a6ab",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q4",
+    "target": "天気情報サービス",
+    "feature": "空模様の受け取り",
+    "group": "記録する",
+    "type": "外部システム",
+    "uuid71": "4d461bc8-69d6-4db3-8798-95f19b8d1b0a",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q5",
+    "target": "写真の整理バッチ",
+    "feature": "撮影順の整理",
+    "group": "調べる",
+    "type": "バッチ",
+    "uuid71": "a98f8ff8-f6e8-4664-9eb6-a4c651802af0",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q6",
+    "target": "似た植物の候補画面",
+    "feature": "候補の見くらべ",
+    "group": "調べる",
+    "type": "画面",
+    "uuid71": "e4636e8e-ee02-46b2-bf6a-8544f49066fc",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q7",
+    "target": "植物名の手がかりテーブル",
+    "feature": "手がかりの控え",
+    "group": "調べる",
+    "type": "DB",
+    "uuid71": "50f2d73a-9962-4fac-8f62-3bbca248a3f9",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q8",
+    "target": "開花日の並べ直しバッチ",
+    "feature": "日付順の作り直し",
+    "group": "振り返る",
+    "type": "バッチ",
+    "uuid71": "5c172a47-5ff2-4ff0-9a6f-c901b34546d4",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q9",
+    "target": "季節の移り変わり画面",
+    "feature": "年をまたぐ見返し",
+    "group": "振り返る",
+    "type": "画面",
+    "uuid71": "1e8b5fdc-5031-4a21-881a-76fc8dedac8b",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "q10",
+    "target": "観察しおり",
+    "feature": "一枚にまとめる",
+    "group": "振り返る",
+    "type": "帳票",
+    "uuid71": "6646e9b8-0ee1-4fc6-8057-600c47d4d54f",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "q1",
+    "to": "q2",
+    "type": "画面遷移",
+    "def": {
+     "actor": "観察する人",
+     "target": "庭の見取り図画面",
+     "feature": "区画を指定",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "見取り図で花が咲いた区画を指定する",
+     "checks": [
+      "指定した区画の名前が見出しに出ている"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "指定した区画の名前が見出しに出ている",
+       "operation": "見取り図で花が咲いた区画を指定する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "d0bf8f71-27b7-4170-90ef-63670e03f35d",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e2",
+    "from": "q2",
+    "to": "q4",
+    "type": "呼出",
+    "def": {
+     "actor": "観察する人",
+     "target": "観察カード作成画面",
+     "feature": "花を書きとめる",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "呼び名と花の色、気づいたことを書いて保存する",
+     "checks": [
+      "保存したカードを開き直しても同じ内容が読める",
+      "花の色が選んだ色の名前で示される",
+      "呼び名が仮のものだと分かる印が付く"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "保存したカードを開き直しても同じ内容が読める",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      },
+      {
+       "check": "花の色が選んだ色の名前で示される",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      },
+      {
+       "check": "呼び名が仮のものだと分かる印が付く",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "fb4de4af-76af-4897-9bed-de6915f4d687",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e3",
+    "from": "q4",
+    "to": "q3",
+    "type": "DB確認",
+    "def": {
+     "actor": "システム",
+     "target": "天気情報サービス",
+     "feature": "空模様の受け取り",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "観察した日の空模様を受け取る",
+     "checks": [
+      "受け取った日付と空模様が記録の行に残る",
+      "受け取れなかった日は、そのことが行から読める"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "受け取った日付と空模様が記録の行に残る",
+       "operation": "観察した日の空模様を受け取る",
+       "kind": "text",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      },
+      {
+       "check": "受け取れなかった日は、そのことが行から読める",
+       "operation": "観察した日の空模様を受け取る",
+       "kind": "text",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "9ba7b332-f8b0-4d60-8548-bba2f1fad0db",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e4",
+    "from": "q2",
+    "to": "q3",
+    "type": "DB確認",
+    "def": {
+     "actor": "観察する人",
+     "target": "観察カード作成画面",
+     "feature": "花を書きとめる",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "呼び名と花の色、気づいたことを書いて保存する",
+     "checks": [
+      "保存したカードを開き直しても同じ内容が読める",
+      "花の色が選んだ色の名前で示される",
+      "呼び名が仮のものだと分かる印が付く"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "保存したカードを開き直しても同じ内容が読める",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      },
+      {
+       "check": "花の色が選んだ色の名前で示される",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      },
+      {
+       "check": "呼び名が仮のものだと分かる印が付く",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "2d30ab42-b418-44b8-a0ca-42628be5da5a",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e5",
+    "from": "q2",
+    "to": "q5",
+    "type": "呼出",
+    "def": {
+     "actor": "観察する人",
+     "target": "観察カード作成画面",
+     "feature": "花を書きとめる",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "呼び名と花の色、気づいたことを書いて保存する",
+     "checks": [
+      "保存したカードを開き直しても同じ内容が読める",
+      "花の色が選んだ色の名前で示される",
+      "呼び名が仮のものだと分かる印が付く"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "保存したカードを開き直しても同じ内容が読める",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      },
+      {
+       "check": "花の色が選んだ色の名前で示される",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      },
+      {
+       "check": "呼び名が仮のものだと分かる印が付く",
+       "operation": "呼び名と花の色、気づいたことを書いて保存する",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "045eccec-250f-4446-95da-245be9296393",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e6",
+    "from": "q5",
+    "to": "q6",
+    "type": "業務引継ぎ",
+    "def": {
+     "actor": "システム",
+     "target": "写真の整理バッチ",
+     "feature": "撮影順の整理",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "添えた写真を撮影した順に整理する",
+     "checks": [
+      "整理した枚数と対象のカード番号がログで分かる"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "整理した枚数と対象のカード番号がログで分かる",
+       "operation": "添えた写真を撮影した順に整理する",
+       "kind": "text",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "5972d4c0-7a10-488b-882c-ed0bba416029",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e7",
+    "from": "q6",
+    "to": "q7",
+    "type": "DB確認",
+    "def": {
+     "actor": "一緒に調べる人",
+     "target": "似た植物の候補画面",
+     "feature": "候補の見くらべ",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "候補の写真を横に置いて、似ている点と違う点を書き足す",
+     "checks": [
+      "書き足した内容に書いた人の名前が付く"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "書き足した内容に書いた人の名前が付く",
+       "operation": "候補の写真を横に置いて、似ている点と違う点を書き足す",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "0cbdc19c-0f08-4c85-b525-32bba4049ffc",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e8",
+    "from": "q3",
+    "to": "q8",
+    "type": "呼出",
+    "def": {
+     "actor": "観察する人",
+     "target": "観察記録テーブル",
+     "feature": "保存内容",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "観察記録テーブルで保存した行を探す",
+     "checks": [
+      "探した行にカード番号と観察日がある"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "探した行にカード番号と観察日がある",
+       "operation": "観察記録テーブルで保存した行を探す",
+       "kind": "table",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "0ae7cc16-3451-4fbe-9d6f-8c65ba486e6a",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e9",
+    "from": "q7",
+    "to": "q8",
+    "type": "呼出",
+    "def": {
+     "actor": "一緒に調べる人",
+     "target": "植物名の手がかりテーブル",
+     "feature": "手がかりの控え",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+     "checks": [
+      "書き足した手がかりが一件ずつ別の行にある",
+      "元の呼び名の行は書き換わっていない"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "書き足した手がかりが一件ずつ別の行にある",
+       "operation": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+       "kind": "table",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      },
+      {
+       "check": "元の呼び名の行は書き換わっていない",
+       "operation": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+       "kind": "table",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": true,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "d47183eb-d6d8-463e-8320-ee90b0350968",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e10",
+    "from": "q8",
+    "to": "q9",
+    "type": "業務引継ぎ",
+    "def": {
+     "actor": "まとめる人",
+     "target": "開花日の並べ直しバッチ",
+     "feature": "日付順の作り直し",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "一年分の開花日を並べ直す処理を動かす",
+     "checks": [
+      "同じ日の記録も抜けずに処理件数へ数えられている"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "同じ日の記録も抜けずに処理件数へ数えられている",
+       "operation": "一年分の開花日を並べ直す処理を動かす",
+       "kind": "text",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "3982f231-5f80-4177-8201-c013673a570f",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e11",
+    "from": "q9",
+    "to": "q10",
+    "type": "ファイル出力",
+    "def": {
+     "actor": "まとめる人",
+     "target": "季節の移り変わり画面",
+     "feature": "年をまたぐ見返し",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "残したい記録を選んで観察しおりにする",
+     "checks": [
+      "選んだ記録の件数としおりに載った件数が同じ"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "選んだ記録の件数としおりに載った件数が同じ",
+       "operation": "残したい記録を選んで観察しおりにする",
+       "kind": "image",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "89967fc2-da0f-4b52-a69f-8a90f360be69",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   },
+   {
+    "id": "e12",
+    "from": "q8",
+    "to": "q10",
+    "type": "ファイル出力",
+    "def": {
+     "actor": "まとめる人",
+     "target": "開花日の並べ直しバッチ",
+     "feature": "日付順の作り直し",
+     "env": "結合試験環境（サンプル）",
+     "pre": "",
+     "data": "",
+     "condition": "",
+     "action": "一年分の開花日を並べ直す処理を動かす",
+     "checks": [
+      "同じ日の記録も抜けずに処理件数へ数えられている"
+     ],
+     "views": [],
+     "method": "画面確認",
+     "category": "自由確認",
+     "dbMode": "登録結果",
+     "min": 1,
+     "phases": [
+      {
+       "name": "結果確認",
+       "required": true,
+       "kind": "any",
+       "db": "",
+       "table": "",
+       "sql": ""
+      }
+     ],
+     "steps": [
+      {
+       "check": "同じ日の記録も抜けずに処理件数へ数えられている",
+       "operation": "一年分の開花日を並べ直す処理を動かす",
+       "kind": "text",
+       "phase": -1,
+       "phaseName": "",
+       "sameOperation24": false,
+       "guide25": ""
+      }
+     ]
+    },
+    "uuid71": "543afa6e-765a-4013-8eef-7cca6933fc18",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   }
+  ],
+  "flows": [
+   {
+    "id": "flowGarden",
+    "name": "庭の花を書きとめて年ごとに見返す",
+    "actions": [
+     {
+      "actor": "観察する人",
+      "target": "庭の見取り図画面",
+      "feature": "区画を指定",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "見取り図で花が咲いた区画を指定する",
+      "checks": [
+       "指定した区画の名前が見出しに出ている"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "指定した区画の名前が見出しに出ている",
+        "operation": "見取り図で花が咲いた区画を指定する",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "709b89d3-4cbb-4f03-b2ca-5e3b2c7991ab",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "観察する人",
+      "target": "観察カード作成画面",
+      "feature": "花を書きとめる",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "呼び名と花の色、気づいたことを書いて保存する",
+      "checks": [
+       "保存したカードを開き直しても同じ内容が読める",
+       "花の色が選んだ色の名前で示される",
+       "呼び名が仮のものだと分かる印が付く"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "保存したカードを開き直しても同じ内容が読める",
+        "operation": "呼び名と花の色、気づいたことを書いて保存する",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       },
+       {
+        "check": "花の色が選んだ色の名前で示される",
+        "operation": "呼び名と花の色、気づいたことを書いて保存する",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": true,
+        "guide25": ""
+       },
+       {
+        "check": "呼び名が仮のものだと分かる印が付く",
+        "operation": "呼び名と花の色、気づいたことを書いて保存する",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": true,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "9062c9ff-6771-4545-b164-1a7e3203e336",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "システム",
+      "target": "天気情報サービス",
+      "feature": "空模様の受け取り",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "観察した日の空模様を受け取る",
+      "checks": [
+       "受け取った日付と空模様が記録の行に残る",
+       "受け取れなかった日は、そのことが行から読める"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "受け取った日付と空模様が記録の行に残る",
+        "operation": "観察した日の空模様を受け取る",
+        "kind": "text",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       },
+       {
+        "check": "受け取れなかった日は、そのことが行から読める",
+        "operation": "観察した日の空模様を受け取る",
+        "kind": "text",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": true,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "70aded86-ba8d-4902-927c-22de9416e8fa",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "システム",
+      "target": "写真の整理バッチ",
+      "feature": "撮影順の整理",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "添えた写真を撮影した順に整理する",
+      "checks": [
+       "整理した枚数と対象のカード番号がログで分かる"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "整理した枚数と対象のカード番号がログで分かる",
+        "operation": "添えた写真を撮影した順に整理する",
+        "kind": "text",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "1bfd352f-4e1c-4ba9-b3cc-64de914cd4d8",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "一緒に調べる人",
+      "target": "似た植物の候補画面",
+      "feature": "候補の見くらべ",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "候補の写真を横に置いて、似ている点と違う点を書き足す",
+      "checks": [
+       "書き足した内容に書いた人の名前が付く"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "書き足した内容に書いた人の名前が付く",
+        "operation": "候補の写真を横に置いて、似ている点と違う点を書き足す",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "66613338-302f-40e7-baf3-46bd170bcc6f",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "一緒に調べる人",
+      "target": "植物名の手がかりテーブル",
+      "feature": "手がかりの控え",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+      "checks": [
+       "書き足した手がかりが一件ずつ別の行にある",
+       "元の呼び名の行は書き換わっていない"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "書き足した手がかりが一件ずつ別の行にある",
+        "operation": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+        "kind": "table",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       },
+       {
+        "check": "元の呼び名の行は書き換わっていない",
+        "operation": "手がかりテーブルをカード番号で絞り込み、書き足した順に行を読んで書いた人を確かめる",
+        "kind": "table",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": true,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "28777d40-3b78-4498-9fb9-b93a49a27847",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "まとめる人",
+      "target": "開花日の並べ直しバッチ",
+      "feature": "日付順の作り直し",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "一年分の開花日を並べ直す処理を動かす",
+      "checks": [
+       "同じ日の記録も抜けずに処理件数へ数えられている"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "同じ日の記録も抜けずに処理件数へ数えられている",
+        "operation": "一年分の開花日を並べ直す処理を動かす",
+        "kind": "text",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "c981bb38-feac-4440-9423-2a493778e090",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "まとめる人",
+      "target": "季節の移り変わり画面",
+      "feature": "年をまたぐ見返し",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "同じ区画について、今年と前の年を切り替えて見る",
+      "checks": [
+       "切り替えた年の写真だけが並ぶ",
+       "記録がない月は空欄のまま残る"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "切り替えた年の写真だけが並ぶ",
+        "operation": "同じ区画について、今年と前の年を切り替えて見る",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       },
+       {
+        "check": "記録がない月は空欄のまま残る",
+        "operation": "同じ区画について、今年と前の年を切り替えて見る",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": true,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "410c3178-3456-40b1-9c9e-e6b4b3f53b9a",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     },
+     {
+      "actor": "まとめる人",
+      "target": "季節の移り変わり画面",
+      "feature": "年をまたぐ見返し",
+      "env": "結合試験環境（サンプル）",
+      "pre": "",
+      "data": "",
+      "condition": "",
+      "action": "残したい記録を選んで観察しおりにする",
+      "checks": [
+       "選んだ記録の件数としおりに載った件数が同じ"
+      ],
+      "views": [],
+      "method": "画面確認",
+      "category": "自由確認",
+      "dbMode": "登録結果",
+      "min": 1,
+      "phases": [
+       {
+        "name": "結果確認",
+        "required": true,
+        "kind": "any",
+        "db": "",
+        "table": "",
+        "sql": ""
+       }
+      ],
+      "steps": [
+       {
+        "check": "選んだ記録の件数としおりに載った件数が同じ",
+        "operation": "残したい記録を選んで観察しおりにする",
+        "kind": "image",
+        "phase": -1,
+        "phaseName": "",
+        "sameOperation24": false,
+        "guide25": ""
+       }
+      ],
+      "uuid71": "12adc4f4-c7d0-4709-a831-4db37f22aee4",
+      "updatedAt71": "2026-11-29T15:41:22.248Z",
+      "updatedBy71": "ローカル端末"
+     }
+    ],
+    "uuid71": "b542f26b-c8e6-43b0-ba6f-9b9ebbf5376c",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   }
+  ],
+  "changes": [
+   {
+    "id": "chgPalette",
+    "name": "花の色を色見本から選ぶ改修",
+    "description": "自由に書いていた花の色を、色見本から一つ選ぶ形へ改める。以前に書いた色の言葉をどう扱うかも合わせて調べる。",
+    "impacts": [
+     {
+      "node": "q2",
+      "kind": "直接影響",
+      "reason": "色を書く欄が色見本に置き換わる"
+     },
+     {
+      "node": "q6",
+      "kind": "間接影響",
+      "reason": "候補を色で絞るときの当てはまり方"
+     },
+     {
+      "node": "q9",
+      "kind": "間接影響",
+      "reason": "前の年の記録に残る色の言葉の表示"
+     },
+     {
+      "node": "q3",
+      "kind": "回帰試験",
+      "reason": "色以外の列が今までどおり保存されるか"
+     },
+     {
+      "node": "q10",
+      "kind": "未確認",
+      "reason": "白黒で印刷したときの色の伝わり方"
+     }
+    ],
+    "uuid71": "d4e59083-1a86-45b9-9041-854442f20357",
+    "updatedAt71": "2026-11-29T15:41:22.248Z",
+    "updatedBy71": "ローカル端末"
+   }
+  ]
+ },
+ "catalog30": {
+  "actors": [
+   "観察する人",
+   "システム",
+   "一緒に調べる人",
+   "まとめる人"
+  ],
+  "envs": [
+   "結合試験環境（サンプル）"
+  ],
+  "targets": [
+   {
+    "target": "庭の見取り図画面",
+    "feature": "区画を指定"
+   },
+   {
+    "target": "観察カード作成画面",
+    "feature": "花を書きとめる"
+   },
+   {
+    "target": "天気情報サービス",
+    "feature": "空模様の受け取り"
+   },
+   {
+    "target": "写真の整理バッチ",
+    "feature": "撮影順の整理"
+   },
+   {
+    "target": "似た植物の候補画面",
+    "feature": "候補の見くらべ"
+   },
+   {
+    "target": "植物名の手がかりテーブル",
+    "feature": "手がかりの控え"
+   },
+   {
+    "target": "開花日の並べ直しバッチ",
+    "feature": "日付順の作り直し"
+   },
+   {
+    "target": "季節の移り変わり画面",
+    "feature": "年をまたぐ見返し"
+   }
+  ]
+ },
+ "audit23": [
+  {
+   "at": "2026-11-29T15:41:22.247Z",
+   "event": "資産から操作を追加",
+   "detail": "9"
+  }
+ ],
+ "uuid71": "c8a912d2-8be4-4f94-8f15-450d93e7e3d3",
+ "updatedAt71": "2026-11-29T15:41:22.266Z",
+ "updatedBy71": "ローカル端末",
+ "blobIndex71": {
+  "unique": 0,
+  "total": 0,
+  "updatedAt": "2026-11-29T15:41:22.248Z"
+ },
+ "basket42": [],
+ "project42": {
+  "name": "FlowTrace サンプル・植物の観察記録",
+  "version": 1,
+  "created": "2026-11-29T15:41:22.248Z"
+ },
+ "trash17": []
+}

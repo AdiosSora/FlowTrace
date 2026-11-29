@@ -1,0 +1,4 @@
+/* v0.75 段階2: CSS の層の順番。後に書いた層ほど優先される（!important だけは逆で、前の層ほど強い）。
+   legacy  … v0.74 までの画面の CSS と同梱ライブラリの CSS（元の読み込み順のまま）
+   current … v0.73 以降の CSS（run73・flowtrace74・notice75）。新しい CSS はここに入れる */
+@layer legacy, current;

@@ -1,0 +1,36 @@
+/* v0.75 段階5: 業務遷移図の見通し（F-1、scripts/flow75.js）。新しい CSS なので current 層に入れる */
+@layer current {
+#lane31 { position: relative; }
+
+/* 並べ方の切り替え（見出しの行の右。見出しがないときは図の右上） */
+#lane31 > .flow75Bar { position: absolute; top: 4px; right: 18px; z-index: 6; }
+.flow75Bar {
+  display: flex; align-self: center; gap: 2px; padding: 2px;
+  border: 1px solid #cfd9e3; border-radius: 7px; background: rgb(255 255 255 / 94%); box-shadow: 0 2px 8px rgb(15 30 50 / 10%);
+}
+.flow75Bar button { min-height: 26px; padding: 3px 8px; border: 0; border-radius: 5px; background: transparent; white-space: nowrap; font-size: 12px; }
+.flow75Bar button[aria-pressed="true"] { background: #e6eefb; color: #245cbd; font-weight: 650; }
+.flow75Bar button:focus-visible { outline: 2px solid #245cbd; outline-offset: 1px; }
+body:has(#lane31[data-flow75="list"]) .flow75Bar { display: none; }
+
+/* 横に流す：担当の名前は左に、手順の番号は上に固定する */
+#lane31[data-flow75="across"] .lanes31 > b { position: sticky; top: auto; left: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
+  padding: 7px 10px; border-right: 1px solid #bdccd8; border-bottom: 0; writing-mode: horizontal-tb; }
+#lane31[data-flow75="across"] .lanes31 > b:first-child { top: 0; z-index: 3; }
+#lane31[data-flow75="across"] .lanes31 > .laneNo31 { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+  height: 32px; padding: 0; background: #eaf0f5; border-bottom: 1px solid #bdccd8; }
+#lane31[data-flow75="across"] .lanes31 > .laneNo31[hidden] { display: none !important; }
+#lane31[data-flow75="across"] .lanes31 > .screenVisit40 { align-self: center; margin: 6px 0; }
+#lane31[data-flow75="across"] .visitLink40 { min-width: 0; }
+#lane31[data-flow75="across"] .visitLink40 svg { width: 100%; }
+#lane31[data-flow75="across"] .visitLink40 span { top: 0; left: auto; right: 0; transform: translateY(-50%);
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid #527896; border-right: 0; }
+
+/* ミニマップ */
+.flow75Map {
+  position: absolute; top: 44px; right: 18px; z-index: 6; overflow: hidden; cursor: pointer;
+  border: 1px solid #cfd9e3; border-radius: 6px; background: rgb(248 250 252 / 96%); box-shadow: 0 4px 14px rgb(15 30 50 / 14%);
+}
+.flow75Map i { position: absolute; border-radius: 2px; background: #9db4cc; }
+.flow75Map .flow75View { position: absolute; border: 2px solid #245cbd; border-radius: 3px; background: rgb(36 92 189 / 8%); pointer-events: none; }
+}

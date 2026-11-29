@@ -1,0 +1,393 @@
+/* v0.75 段階2: この行と最後の閉じ括弧で、ファイル全体を legacy 層に入れる（層の順番は styles/layers75.css） */
+@layer legacy {
+/* v0.70: Visual bug fixes (SVG focus box, switch sizing), Figma/Linear-inspired feel & tactile micro-animations. */
+
+/* =========================================================
+   1. FIX #1: Eliminate harsh black browser outline on SVG Diagram & ER nodes
+      Replace with Figma/FigJam-style vector selection halo on the <rect> itself.
+   ========================================================= */
+.diagram31 [data-screen40],
+.diagram31 [data-diagram-node31],
+.diagram31 [data-diagram-edge31],
+.diagram31 .diagramPick31,
+.diagram31 .featurePort40,
+.erCanvas49 [data-er49],
+.graphCanvas50 [data-screen40],
+.graphCanvas50 [data-diagram-node31] {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.diagram31 [data-screen40]:focus,
+.diagram31 [data-screen40]:focus-visible,
+.diagram31 [data-diagram-node31]:focus,
+.diagram31 [data-diagram-node31]:focus-visible,
+.diagram31 [data-diagram-edge31]:focus,
+.diagram31 [data-diagram-edge31]:focus-visible,
+.diagram31 .diagramPick31:focus,
+.diagram31 .diagramPick31:focus-visible,
+.erCanvas49 [data-er49]:focus,
+.erCanvas49 [data-er49]:focus-visible {
+  outline: none !important;
+}
+
+/* Smooth transitions & Figma-like soft elevation on diagram cards */
+.grouped40 [data-screen40] > rect:first-of-type {
+  transition: stroke .14s ease, stroke-width .14s ease, filter .16s ease, fill .14s ease;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.06));
+}
+.grouped40 [data-screen40]:hover > rect:first-of-type {
+  stroke: #5b82b8;
+  stroke-width: 1.8px;
+  filter: drop-shadow(0 4px 10px rgba(36, 92, 189, 0.14));
+}
+/* Selected screen card: clean vector accent stroke + soft blue glow (zero black box) */
+.grouped40 [data-screen40].selectedScreen49 > rect:first-of-type,
+.grouped40 [data-screen40]:focus-visible > rect:first-of-type {
+  stroke: var(--accent62, #365f9d) !important;
+  stroke-width: 2.3px !important;
+  filter: drop-shadow(0 0 6px rgba(54, 95, 157, 0.34)) drop-shadow(0 3px 8px rgba(15, 23, 42, 0.10));
+}
+/* Feature port inside card: crisp hover & selection without ugly box */
+.grouped40 .featurePort40 > rect {
+  transition: fill .12s ease, stroke .12s ease, stroke-width .12s ease;
+}
+.grouped40 .featurePort40:hover > rect {
+  fill: #e8f0fa !important;
+  stroke: #5b82b8 !important;
+}
+.grouped40 .featurePort40.selected33 > rect,
+.grouped40 .featurePort40:focus-visible > rect {
+  fill: #dfeafa !important;
+  stroke: var(--accent62, #365f9d) !important;
+  stroke-width: 2px !important;
+}
+/* Edge hover & keyboard focus glow */
+.grouped40 [data-diagram-edge31]:focus-visible > path:not([stroke="transparent"]) {
+  stroke: var(--accent62, #365f9d) !important;
+  stroke-width: 3.2px !important;
+  filter: drop-shadow(0 0 4px rgba(54, 95, 157, 0.45));
+}
+/* ER diagram table focus */
+.erCanvas49 [data-er49].selectedEr49 > rect:first-child,
+.erCanvas49 [data-er49]:focus-visible > rect:first-child {
+  stroke: var(--accent62, #365f9d) !important;
+  stroke-width: 2.4px !important;
+  filter: drop-shadow(0 0 6px rgba(54, 95, 157, 0.32));
+}
+
+/* =========================================================
+   2. FIX #2: Toggle Switch Sizing Collision (ux46.css max-width:24px!important)
+      Clean modern pill toggle switch that never clips or overlaps text.
+   ========================================================= */
+body.clean291 input[type="checkbox"][role="switch"],
+body.shell54 input[type="checkbox"][role="switch"],
+.center48 input[type="checkbox"][role="switch"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-block !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  flex: 0 0 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #aebbc8 !important;
+  border-radius: 999px !important;
+  background: #cbd5e1 !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+body.clean291 input[type="checkbox"][role="switch"]::before,
+body.shell54 input[type="checkbox"][role="switch"]::before,
+.center48 input[type="checkbox"][role="switch"]::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25) !important;
+  transform: translateX(0) !important;
+  transition: transform .22s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+body.clean291 input[type="checkbox"][role="switch"]:checked,
+body.shell54 input[type="checkbox"][role="switch"]:checked,
+.center48 input[type="checkbox"][role="switch"]:checked {
+  background: var(--accent62, #365f9d) !important;
+  border-color: var(--accent62, #365f9d) !important;
+}
+body.clean291 input[type="checkbox"][role="switch"]:checked::before,
+body.shell54 input[type="checkbox"][role="switch"]:checked::before,
+.center48 input[type="checkbox"][role="switch"]:checked::before {
+  transform: translateX(16px) !important;
+}
+body.clean291 input[type="checkbox"][role="switch"]:hover:not(:checked),
+body.shell54 input[type="checkbox"][role="switch"]:hover:not(:checked) {
+  background: #b6c3d1 !important;
+}
+body.clean291 input[type="checkbox"][role="switch"]:focus-visible,
+body.shell54 input[type="checkbox"][role="switch"]:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(54, 95, 157, 0.30) !important;
+}
+.center48 {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer;
+  user-select: none;
+  padding: 3px 0;
+}
+/* Refine oversized 24px regular checkboxes to a crisp 17px (keeps switches untouched) */
+body.clean291 input[type="checkbox"]:not([role="switch"]),
+body.clean291 input[type="radio"] {
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  max-width: 17px !important;
+  flex: 0 0 17px !important;
+  accent-color: var(--accent62, #365f9d);
+  cursor: pointer;
+}
+
+/* =========================================================
+   3. Refined Focus Rings (Mouse clicks clean, Keyboard Tab crisp)
+   ========================================================= */
+body.shell54 :is(button, summary, input, select, textarea, [tabindex="0"]):focus:not(:focus-visible) {
+  outline: none !important;
+}
+body.shell54 :is(button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent62, #365f9d) !important;
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   4. Figma-Style Space+Drag Hand Tool Panning
+   ========================================================= */
+.spacePanReady70,
+.spacePanReady70 * {
+  cursor: grab !important;
+  user-select: none !important;
+}
+.spacePanActive70,
+.spacePanActive70 * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+/* =========================================================
+   5. Tactile, Crisp Micro-Animations (Refreshingly snappy, zero bloat)
+   ========================================================= */
+html:not([data-motion58="off"]) body.shell54 button:not(:disabled) {
+  transition: background-color .13s ease, border-color .13s ease, color .13s ease, box-shadow .13s ease, transform .09s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html:not([data-motion58="off"]) body.shell54 button:not(:disabled):active {
+  transform: scale(0.975);
+}
+@keyframes judgePop70 {
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+html:not([data-motion58="off"]) .judgePop70 {
+  animation: judgePop70 .22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Subtle view entrance */
+@keyframes viewCrisp70 {
+  from { opacity: 0.72; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html:not([data-motion58="off"]) #main > .view-in {
+  animation: viewCrisp70 .16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   6. Keyboard-First HUD: Keycap Badges, Chord Indicator & Quick Toast
+   ========================================================= */
+.kbd70 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 5px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--muted, #5c687a);
+  background: rgba(100, 116, 139, 0.10);
+  border: 1px solid rgba(100, 116, 139, 0.24);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+  pointer-events: none;
+  vertical-align: middle;
+}
+button.primary .kbd70,
+button.selected .kbd70 {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: none;
+}
+
+/* Floating Chord & Feedback HUD (bottom-right, unobtrusive, pointer-events: none) */
+#hud70 {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9600;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.hudChip70 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: rgba(23, 32, 46, 0.92);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  animation: hudIn70 .15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hudChip70.ok70 {
+  background: rgba(20, 108, 76, 0.94);
+}
+.hudChip70.ng70 {
+  background: rgba(176, 38, 52, 0.94);
+}
+.hudChip70.hold70 {
+  background: rgba(168, 102, 12, 0.94);
+}
+.hudChip70 kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+@keyframes hudIn70 {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Shortcut Cheat-Sheet Grid inside Modal */
+.shortcutGrid70 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.shortcutSec70 {
+  border: 1px solid var(--line, #e1e5eb);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg, #f8fafc);
+}
+.shortcutSec70 h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent62, #365f9d);
+  letter-spacing: .02em;
+}
+.shortcutRow70 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.24);
+  font-size: 12px;
+}
+.shortcutRow70:last-child {
+  border-bottom: 0;
+}
+.shortcutKeys70 {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+.shortcutKeys70 kbd {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #cbd5e1);
+  color: var(--ink, #1e293b);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+}
+
+/* Compact header shortcut hint button */
+#shortcutBtn70 {
+  min-width: 28px;
+  padding: 4px 7px;
+  font-weight: 700;
+  opacity: .78;
+}
+#shortcutBtn70:hover {
+  opacity: 1;
+}
+
+/* =========================================================
+   7. Dark Theme Support & Reduced Motion
+   ========================================================= */
+html[data-theme62="dark"] body.clean291 input[type="checkbox"][role="switch"],
+html[data-theme62="dark"] body.shell54 input[type="checkbox"][role="switch"] {
+  background: #3a4759 !important;
+  border-color: #4f6078 !important;
+}
+html[data-theme62="dark"] body.clean291 input[type="checkbox"][role="switch"]:checked,
+html[data-theme62="dark"] body.shell54 input[type="checkbox"][role="switch"]:checked {
+  background: var(--accent62, #4d7ec7) !important;
+  border-color: var(--accent62, #4d7ec7) !important;
+}
+html[data-theme62="dark"] .grouped40 [data-screen40].selectedScreen49 > rect:first-of-type,
+html[data-theme62="dark"] .grouped40 [data-screen40]:focus-visible > rect:first-of-type {
+  stroke: #7aa7e8 !important;
+  filter: drop-shadow(0 0 7px rgba(122, 167, 232, 0.45));
+}
+html[data-theme62="dark"] .shortcutSec70 {
+  background: #1a222d !important;
+  border-color: #354254 !important;
+}
+html[data-theme62="dark"] .shortcutSec70 h3 {
+  color: #9bbbea !important;
+}
+html[data-theme62="dark"] .shortcutKeys70 kbd {
+  background: #283342 !important;
+  border-color: #445368 !important;
+  color: #e3e9f0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .judgePop70, #main > .view-in, .hudChip70 {
+    animation: none !important;
+  }
+  body.clean291 input[type="checkbox"][role="switch"]::before,
+  body.shell54 input[type="checkbox"][role="switch"]::before {
+    transition: none !important;
+  }
+}
+
+} /* @layer legacy */

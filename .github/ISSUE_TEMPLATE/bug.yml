@@ -1,0 +1,40 @@
+name: 不具合
+description: 動きがおかしいところを知らせます
+title: "不具合: "
+labels: ["不具合"]
+body:
+  - type: markdown
+    attributes:
+      value: 実際の業務データ、秘密の値、利用者名の入ったパスは書かないでください。画像を付けるときも同じです。
+  - type: input
+    id: version
+    attributes:
+      label: バージョン
+      description: 使っているバージョンか commit
+      placeholder: v0.77
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現の手順
+      description: 何を押して、何を入力したかを順に書きます
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 起きたこと
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: こうなってほしい
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 画像、ログの該当部分、起きる頻度など

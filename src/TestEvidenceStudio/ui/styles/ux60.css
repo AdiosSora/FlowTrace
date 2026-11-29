@@ -1,0 +1,5 @@
+/* v0.75 段階2: この行と最後の閉じ括弧で、ファイル全体を legacy 層に入れる（層の順番は styles/layers75.css） */
+@layer legacy {
+.sortGhost60{opacity:.28!important;background:#e6edf7!important;border:1px dashed #365f9d!important}.sortChosen60 .dragHandle54{color:#365f9d;cursor:grabbing}.sortDrag60{box-shadow:0 6px 15px #273a5830!important}.driver-popover{font-family:inherit!important;color:#202630!important}.driver-popover-title{font-size:16px!important}.driver-popover-description{font-size:13px!important;line-height:1.55!important}.driver-popover-footer button{font-family:inherit!important;text-shadow:none!important}.driver-popover-next-btn{background:#365f9d!important;color:white!important;border-color:#365f9d!important}
+
+} /* @layer legacy */

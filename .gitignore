@@ -1,0 +1,21 @@
+# 開発環境・ビルド成果物
+.venv/
+dist/
+**/bin/
+**/obj/
+__pycache__/
+*.pyc
+*.local.json
+
+# 試験の出力（画面キャプチャなど。試験を実行すると作り直される）
+tests/**/*.png
+tests/ui[0-9]*/
+tests/run73/
+tests/run74/
+_wintest/project/
+_wintest/project74/
+tests/asset312_*
+tests/checkpoint65*/
+
+# 体験版は Releases に置く(mock/patch/ は追跡する)
+/mock/*.html

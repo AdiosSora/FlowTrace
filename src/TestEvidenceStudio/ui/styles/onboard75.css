@@ -1,0 +1,31 @@
+/* v0.75 段階5: 初回ガイドのアニメーション（scripts/onboard75.js）。新しい CSS なので current 層に入れる */
+@layer current {
+.onboard75 { margin: 0 0 15px; border-color: #b9cdee; background: linear-gradient(180deg, #f4f8ff, #fff 70%); }
+.onboard75Head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.onboard75 h2 { margin: 0; font-size: 16px; }
+.onboard75Lead { margin: 4px 0 12px; color: #4d5d6e; font-size: 13px; }
+.onboard75Steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; padding: 0; list-style: none; }
+/* 4つの作業をつなぐ線。動きがあるときは左から右へ伸びる */
+.onboard75Steps::before { content: ""; position: absolute; top: 17px; left: 12.5%; right: 12.5%; height: 2px; background: #c9d6ea; }
+.onboard75Steps::after { content: ""; position: absolute; top: 17px; left: 12.5%; width: 75%; height: 2px; background: #245cbd; transform-origin: left center; }
+.onboard75Steps li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.onboard75Steps b { display: grid; justify-items: center; gap: 4px; font-size: 14px; }
+.onboard75No { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid #245cbd; border-radius: 50%; background: #fff; color: #245cbd; font-weight: 700; }
+.onboard75Steps small { color: #4d5d6e; font-size: 12px; }
+.onboard75Act { gap: 8px; }
+
+.onboard75[data-motion75="on"] .onboard75Steps::after { animation: onboard75Line 2.4s ease-out both; }
+.onboard75[data-motion75="on"] .onboard75Steps li { animation: onboard75In .45s ease-out both; animation-delay: calc(var(--i75) * .6s); }
+.onboard75[data-motion75="on"] .onboard75No { animation: onboard75Glow .9s ease-out both; animation-delay: calc(var(--i75) * .6s + .15s); }
+@keyframes onboard75Line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes onboard75In { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes onboard75Glow { 0% { box-shadow: 0 0 0 0 rgb(36 92 189 / 45%); background: var(--ob75Bg, #fff); color: var(--ob75Ink, #245cbd); } 40% { box-shadow: 0 0 0 8px rgb(36 92 189 / 0%); background: #245cbd; color: #fff; } 100% { box-shadow: 0 0 0 0 rgb(36 92 189 / 0%); background: var(--ob75Done, #e6eefb); color: var(--ob75Ink, #245cbd); } }
+@media (prefers-reduced-motion: reduce) { .onboard75 *, .onboard75 *::before, .onboard75 *::after { animation: none !important; } }
+@media (max-width: 760px) { .onboard75Steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .onboard75Steps::before, .onboard75Steps::after { display: none; } }
+/* 暗い配色 */
+[data-theme62="dark"] .onboard75 { --ob75Bg: #202833; --ob75Done: #2b3d5c; --ob75Ink: #cfe0ff; background-image: none; }
+[data-theme62="dark"] .onboard75Lead, [data-theme62="dark"] .onboard75Steps small { color: #aebbc9; }
+[data-theme62="dark"] .onboard75Steps::before { background: #3c4859; }
+[data-theme62="dark"] .onboard75Steps::after { background: #7fa6ea; }
+[data-theme62="dark"] .onboard75No { border-color: #7fa6ea; background: #202833; color: #cfe0ff; }
+}

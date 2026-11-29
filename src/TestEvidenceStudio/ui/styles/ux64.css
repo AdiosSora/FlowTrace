@@ -1,0 +1,7 @@
+/* v0.75 段階2: この行と最後の閉じ括弧で、ファイル全体を legacy 層に入れる（層の順番は styles/layers75.css） */
+@layer legacy {
+/* v0.64 shared component additions */
+.railSort64{display:flex;flex-direction:column;min-width:0;gap:0}.railSortItem64{min-width:0}.railSortItem64 .rail-meta16 .dragHandle62{margin-left:auto;min-height:25px;font-size:11px;padding:2px 4px;cursor:grab}.tooltip64{position:fixed;left:0;top:0;z-index:3000;max-width:min(300px,80vw);padding:5px 8px;border-radius:5px;background:#25313d;color:white;font-size:12px;line-height:1.4;overflow-wrap:anywhere;pointer-events:none;box-shadow:0 2px 6px #0003}.gridModeBar61{flex-wrap:wrap}.gridModeBar61 button{white-space:nowrap}.gridModeBar61 #fillDown64{min-width:max-content}
+.diagramPage39 .diagramList32[data-dock64="1"]{overflow:hidden!important}.diagramList32[data-dock64="1"]>.sideTabs44{display:none!important}.dockSide64{min-width:0;min-height:0;flex:1 1 0;height:100%;overflow:hidden}.dockSide64 .dockPane64{width:100%;height:100%;overflow:auto;padding:5px;box-sizing:border-box}.dockSide64 .dockPane64>.sideEmpty44[hidden]{display:none!important}.dockSide64 .assetCards31{max-height:none!important;overflow:visible!important}.dockSide64 .inspector33{max-height:none!important;overflow:visible!important}.dockSide64 .dv-tab{font-size:11px}.dockSide64 .edgeHeading44{display:none}.dockSide64 .dockPane64>.sideEmpty44{font-size:12px}.dockSide64 .dv-content-container{min-height:0}
+
+} /* @layer legacy */

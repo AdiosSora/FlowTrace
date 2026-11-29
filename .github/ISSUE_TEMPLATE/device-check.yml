@@ -1,0 +1,30 @@
+name: 実機確認
+description: Windows の実機で確かめる項目を管理します
+title: "実機確認: "
+labels: ["実機確認"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 対象のバージョン
+      description: 確かめるバージョンか commit
+      placeholder: v0.77
+    validations:
+      required: true
+  - type: textarea
+    id: items
+    attributes:
+      label: 確かめること
+      description: docs/実機確認手順.md の章や、操作と期待する動きを書きます
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 確かめた環境
+      description: Windows のバージョン、表示の拡大率など。PC の名前や利用者名は書きません
+  - type: textarea
+    id: result
+    attributes:
+      label: 結果
+      description: 確かめたあとに書きます。見つけた不具合は、別の Issue にします

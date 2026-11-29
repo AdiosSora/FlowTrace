@@ -1,0 +1,28 @@
+name: 課題・改善
+description: 困っていることや、直してほしいところを書きます
+title: "改善: "
+labels: ["改善"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること
+      description: どの作業で、何に手間がかかるかを書きます
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: どうなればよいか
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 終わりの条件
+      description: 何を確かめられたら閉じてよいかを書きます
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 実際の業務データや秘密の値は書かないでください

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FlowTrace">
+  <title>FlowTrace</title>
+  <!-- 経路（点線）：画面から画面へたどる流れ -->
+  <g fill="none" stroke="#7CC4FA" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.2">
+    <path d="M14 14 H34 V32"/>
+    <path d="M14 14 V50 H34"/>
+    <path d="M34 32 V50 H50"/>
+  </g>
+  <!-- ノード（画面・確認点） -->
+  <g fill="#0E2A47" stroke="#3D9BF0" stroke-width="3">
+    <rect x="7" y="7" width="14" height="14" rx="4"/>
+    <rect x="27" y="25" width="14" height="14" rx="4"/>
+    <rect x="43" y="43" width="14" height="14" rx="4"/>
+  </g>
+</svg>

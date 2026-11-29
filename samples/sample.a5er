@@ -1,0 +1,25 @@
+# A5:ER FORMAT:18
+# A5:ER ENCODING:UTF8
+# Synthetic sample for integration test UI
+[Manager]
+ProjectName=植物の観察記録（架空）
+Page=Main
+[Entity]
+PName=garden_spot
+LName=観察地点
+Field="地点ID","id","INT","NOT NULL",0,"","",$FFFFFFFF
+Field="地点の呼び名","spot_name","VARCHAR(100)","NOT NULL",-1,"","",$FFFFFFFF
+[Entity]
+PName=bloom_log
+LName=開花メモ
+Field="メモID","id","INT","NOT NULL",0,"","",$FFFFFFFF
+Field="地点ID","spot_id","INT","NOT NULL",-1,"","",$FFFFFFFF
+Field="呼び名","nickname","VARCHAR(100)","",-1,"","",$FFFFFFFF
+Field="花の色","flower_color","VARCHAR(40)","",-1,"","",$FFFFFFFF
+[Relation]
+Entity1=garden_spot
+Entity2=bloom_log
+Fields1=id
+Fields2=spot_id
+RelationType1=2
+RelationType2=3

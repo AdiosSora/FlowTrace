@@ -1,0 +1,355 @@
+/* v0.75 段階2: この行と最後の閉じ括弧で、ファイル全体を legacy 層に入れる（層の順番は styles/layers75.css） */
+@layer legacy {
+/* v0.69: UI/UX button rationalization, contextual toolbars, visual hierarchy & settings grouping. */
+
+/* =========================================================
+   1. Global Header & Sub-bar Cleanup
+   ========================================================= */
+body.shell54 .top > .row {
+  display: flex !important;
+  align-items: center;
+  gap: 6px !important;
+}
+body.shell54 .top > .row > .tag {
+  display: none !important; /* Remove redundant PoC badge from header */
+}
+body.shell54 #workspaceName54.homeLink69 {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-left: -4px;
+  transition: background-color .15s ease, color .15s ease;
+  user-select: none;
+}
+body.shell54 #workspaceName54.homeLink69:hover {
+  background: rgba(54, 95, 157, 0.08);
+  color: var(--accent62, #365f9d);
+}
+body.shell54 #workspaceName54.homeLink69:focus-visible {
+  outline: 2px solid var(--accent62, #365f9d);
+  outline-offset: 1px;
+}
+body.shell54 .headerDivider69 {
+  width: 1px;
+  height: 18px;
+  background: var(--line, #d7dee7);
+  margin: 0 2px;
+  flex: none;
+}
+/* Basket: quiet when 0, accented badge when >= 1 */
+body.shell54 #basketButton42[data-count69="0"] {
+  opacity: 1; /* v0.75: .72 では文字の濃さの比が 2.8 で足りない（axe-core） */
+  background: transparent;
+}
+body.shell54 #basketButton42[data-count69="0"]:hover {
+  opacity: 1;
+}
+body.shell54 #basketButton42:not([data-count69="0"]) {
+  background: color-mix(in srgb, var(--accent62, #365f9d) 14%, transparent);
+  border-color: var(--accent62, #365f9d);
+  color: var(--accent62, #365f9d);
+  font-weight: 650;
+}
+/* Sub-bar deduplication & save emphasis */
+body.shell54 #sub #projectName42 {
+  display: none !important; /* Deduplicated into #workspaceName54 */
+}
+body.shell54 #sub .subEnv69 {
+  font-size: 11px;
+  opacity: .72;
+}
+body.shell54 #sub #manualSave42 {
+  background: var(--accent62, #365f9d);
+  border-color: var(--accent62, #365f9d);
+  color: #fff;
+  font-weight: 600;
+  padding-inline: 11px;
+}
+body.shell54 #sub #manualSave42:hover {
+  filter: brightness(1.08);
+}
+
+/* =========================================================
+   2. System Definition: Tabs & Unwrapped Single-Item Actions
+   ========================================================= */
+.assetTabs31 .secondary52,
+#assetNav312 .secondary52 {
+  opacity: .86;
+}
+#assetNav312 .assetGroupBreak69 {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line, #e1e5eb);
+}
+.unwrappedBtn69 {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   3. Screen Transition Diagram: Contextual Floating Toolbar
+   ========================================================= */
+/* Mode-aware visibility: hide irrelevant controls per mode without removing DOM */
+.shell54 .diagramCanvas32[data-mode53="view"] .floatingTools54 #addScreen49,
+.shell54 .diagramCanvas32[data-mode53="view"] .floatingTools54 #editScreen49,
+.shell54 .diagramCanvas32[data-mode53="view"] .floatingTools54 .editMenu44,
+.shell54 .diagramCanvas32[data-mode53="view"] .floatingTools54 #routeTools42 {
+  display: none !important;
+}
+.shell54 .diagramCanvas32[data-mode53="edit"] .floatingTools54 #routeTools42 {
+  display: none !important;
+}
+.shell54 .diagramCanvas32[data-mode53="test"] .floatingTools54 #addScreen49,
+.shell54 .diagramCanvas32[data-mode53="test"] .floatingTools54 #editScreen49,
+.shell54 .diagramCanvas32[data-mode53="test"] .floatingTools54 .editMenu44,
+.shell54 .diagramCanvas32[data-mode53="test"] .floatingTools54 .assetAction45 {
+  display: none !important;
+}
+
+/* Segmented control styling shared across Diagram & Business Flow */
+.shell54 .diagramCanvas32[data-float57] > .floatingTools54 {
+  gap: 2px 4px !important;
+  padding: 3px 6px !important;
+  border-radius: 6px !important;
+  align-items: center;
+}
+.shell54 .floatingTools54 .graphModes53,
+.flowTools44 .flowView55 {
+  display: inline-flex !important;
+  align-items: center;
+  background: var(--chrome54, #eff2f6);
+  border: 1px solid var(--line, #dbe2eb);
+  padding: 2px;
+  border-radius: 8px;
+  gap: 2px;
+}
+.shell54 .floatingTools54 .graphModes53 button,
+.flowTools44 .flowView55 button {
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  color: var(--muted, #4f5d70);
+  font-weight: 500;
+  transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
+}
+.shell54 .floatingTools54 .graphModes53 button[aria-pressed="true"],
+.flowTools44 .flowView55 button[aria-pressed="true"] {
+  background: var(--paper54, #fff) !important;
+  color: var(--accent62, #365f9d) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  font-weight: 650;
+}
+.shell54 .floatingTools54 .foldTools57 {
+  margin-left: 2px;
+  opacity: .72;
+}
+.shell54 .floatingTools54 .foldTools57:hover {
+  opacity: 1;
+}
+
+/* =========================================================
+   4. Business Flow Toolbar Zoning
+   ========================================================= */
+.flowTools44 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.flowTools44 .flowView55 {
+  margin-left: auto;
+}
+
+/* =========================================================
+   5. Scenario Design: Action Hierarchy & Destructive Isolation
+   ========================================================= */
+.flow30 > .head > .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.flow30 > .head > .row #tableButton41 {
+  border-color: color-mix(in srgb, var(--accent62, #365f9d) 55%, var(--line, #d7dee7));
+  color: var(--accent62, #365f9d);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent62, #365f9d) 6%, transparent);
+}
+.flow30 > .head > .row #tableButton41:hover {
+  background: color-mix(in srgb, var(--accent62, #365f9d) 13%, transparent);
+}
+.designDetail54 .designOrderGroup69 {
+  display: inline-flex;
+  border: 1px solid var(--line, #d7dee7);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.designDetail54 .designOrderGroup69 > button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  min-width: 28px;
+  padding-inline: 7px;
+}
+.designDetail54 .designOrderGroup69 > button + button {
+  border-left: 1px solid var(--line, #d7dee7) !important;
+}
+.designDetail54 button[data-act="deleteDesign54"] {
+  color: #b42332;
+  border-color: color-mix(in srgb, #c34c55 45%, transparent);
+}
+.designDetail54 button[data-act="deleteDesign54"]:hover {
+  background: color-mix(in srgb, #c34c55 10%, transparent);
+}
+
+/* =========================================================
+   6. Test Execution (Run): Fast Capture-Judge Rhythm
+   ========================================================= */
+/* Compact sidebar chrome so the test case list gets maximum vertical space */
+body.runWorkspace48 .side291 {
+  gap: 6px;
+}
+body.runWorkspace48 .side291 .runStats48 {
+  padding: 8px 10px;
+}
+body.runWorkspace48 .side291 .runAssist54,
+body.runWorkspace48 .side291 .runEdit52 {
+  font-size: 12px;
+}
+body.runWorkspace48 .side291 .center48 {
+  font-size: 12px;
+  opacity: .85;
+}
+/* Secondary emphasis on Paste button next to Primary Capture */
+.executionFlow54 .actions291 [data-act="paste26"] {
+  border-color: color-mix(in srgb, var(--accent62, #365f9d) 50%, var(--line, #d7dee7));
+  color: var(--accent62, #365f9d);
+  font-weight: 600;
+}
+/* Clearer, easier-to-hit verdict buttons */
+.executionFlow54 .judge291 {
+  gap: 8px;
+}
+.executionFlow54 .judge291 > button[data-act="judge26"] {
+  min-width: 72px;
+  min-height: 36px;
+  font-weight: 650;
+  border-radius: 8px;
+  transition: transform .08s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.executionFlow54 .judge291 > button[data-result="OK"].selected {
+  background: #1a7f5a !important;
+  border-color: #1a7f5a !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(26, 127, 90, 0.28);
+}
+.executionFlow54 .judge291 > button[data-result="NG"].selected {
+  background: #c33c48 !important;
+  border-color: #c33c48 !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(195, 60, 72, 0.28);
+}
+.executionFlow54 .judge291 > button[data-result="保留"].selected {
+  background: #b97515 !important;
+  border-color: #b97515 !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(185, 117, 21, 0.28);
+}
+
+/* =========================================================
+   7. Common Settings (other): 3-Group Classification & Danger Zone
+   ========================================================= */
+.settingsGroup69 {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line, #e1e5eb);
+  border-radius: 10px;
+  background: var(--panel, #fff);
+}
+.settingsGroup69 > h2 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted, #5c687a);
+  letter-spacing: .02em;
+}
+.settingsGroup69 > .context {
+  margin: 0;
+}
+.settingsGroup69.dangerGroup69 {
+  border-color: color-mix(in srgb, #c34c55 40%, var(--line, #e1e5eb));
+  background: color-mix(in srgb, #c34c55 3.5%, var(--panel, #fff));
+}
+.settingsGroup69.dangerGroup69 > h2 {
+  color: #b42332;
+}
+.settingsGroup69.dangerGroup69 button[data-act="reset"],
+.settingsGroup69.dangerGroup69 button[data-act="newBlank"],
+.settingsGroup69.dangerGroup69 button[data-act="nativePrevious"] {
+  border-color: color-mix(in srgb, #c34c55 55%, transparent);
+  color: #b42332;
+}
+.settingsGroup69.dangerGroup69 button[data-act="reset"]:hover,
+.settingsGroup69.dangerGroup69 button[data-act="newBlank"]:hover,
+.settingsGroup69.dangerGroup69 button[data-act="nativePrevious"]:hover {
+  background: color-mix(in srgb, #c34c55 10%, transparent);
+}
+.settingsNote69 {
+  opacity: .84;
+  font-size: 12px;
+}
+
+/* =========================================================
+   8. Home Screen: Subtle Secondary Shortcut Bar
+   ========================================================= */
+.home54 .homeHint54 {
+  opacity: .9;
+}
+
+/* =========================================================
+   9. Dark Theme Compatibility (html[data-theme62=dark])
+   ========================================================= */
+html[data-theme62="dark"] body.shell54 #workspaceName54.homeLink69:hover {
+  background: rgba(155, 187, 234, 0.12);
+  color: var(--blue, #9bbbea);
+}
+html[data-theme62="dark"] body.shell54 #basketButton42:not([data-count69="0"]) {
+  background: rgba(155, 187, 234, 0.16) !important;
+  border-color: var(--blue, #9bbbea) !important;
+  color: #e8f1ff !important;
+}
+html[data-theme62="dark"] .shell54 .floatingTools54 .graphModes53,
+html[data-theme62="dark"] .flowTools44 .flowView55 {
+  background: #171e27 !important;
+  border-color: var(--line, #3c4859) !important;
+}
+html[data-theme62="dark"] .shell54 .floatingTools54 .graphModes53 button[aria-pressed="true"],
+html[data-theme62="dark"] .flowTools44 .flowView55 button[aria-pressed="true"] {
+  background: #2f3e52 !important;
+  color: #e8f1ff !important;
+}
+html[data-theme62="dark"] .flow30 > .head > .row #tableButton41,
+html[data-theme62="dark"] .executionFlow54 .actions291 [data-act="paste26"] {
+  color: #b7d2f7 !important;
+  border-color: #5b82b8 !important;
+  background: rgba(91, 130, 184, 0.14) !important;
+}
+html[data-theme62="dark"] .settingsGroup69 {
+  background: var(--panel, #202833) !important;
+  border-color: var(--line, #3c4859) !important;
+}
+html[data-theme62="dark"] .settingsGroup69.dangerGroup69 {
+  border-color: rgba(235, 110, 120, 0.45) !important;
+  background: rgba(195, 76, 85, 0.08) !important;
+}
+html[data-theme62="dark"] .settingsGroup69.dangerGroup69 > h2,
+html[data-theme62="dark"] .settingsGroup69.dangerGroup69 button[data-act="reset"],
+html[data-theme62="dark"] .settingsGroup69.dangerGroup69 button[data-act="newBlank"],
+html[data-theme62="dark"] .designDetail54 button[data-act="deleteDesign54"] {
+  color: #f39aa2 !important;
+  border-color: rgba(243, 154, 162, 0.45) !important;
+}
+
+} /* @layer legacy */

@@ -1,0 +1,139 @@
+{
+  "archiveSha256": "ea00500702ff66cafa2ad56926e141ebefa8c6251b268cf69425771653f1c2a7",
+  "included": [
+    {
+      "package": "tabulator-tables",
+      "version": "6.7.1",
+      "source": "node_modules/tabulator-tables/dist/js/tabulator.min.js",
+      "file": "tabulator-6.7.1.local.js",
+      "sha256": "4e218e8d309e9b704089e7808f5484f5257ea645ba4e4808c0ae13969500d55c"
+    },
+    {
+      "package": "tabulator-tables",
+      "version": "6.7.1",
+      "source": "node_modules/tabulator-tables/dist/css/tabulator_simple.min.css",
+      "file": "tabulator-6.7.1.local.css",
+      "sha256": "2802e99322e3cbcddf0592573c39a1081fcf1e807e85196401960515a325eee8"
+    },
+    {
+      "package": "tom-select",
+      "version": "2.7.0",
+      "source": "node_modules/tom-select/dist/js/tom-select.complete.min.js",
+      "file": "tom-select-2.7.0.local.js",
+      "sha256": "5c1315fe8e62c7b9342cbf82c4d5454b83ab97d507a2e9803dbaef72433438bc"
+    },
+    {
+      "package": "tom-select",
+      "version": "2.7.0",
+      "source": "node_modules/tom-select/dist/css/tom-select.default.min.css",
+      "file": "tom-select-2.7.0.local.css",
+      "sha256": "9586c9811b4c7280984568ff3af97c75423bafb2bfb42be188bbb67378db49c3"
+    },
+    {
+      "package": "dockview-core",
+      "version": "8.10.0",
+      "source": "node_modules/dockview-core/dist/dockview-core.min.js",
+      "file": "dockview-8.10.0.local.js",
+      "sha256": "a8c057a60498c907e765ff05f120eff7bdf48002e6cdaf43ddd0b4594e83513b"
+    },
+    {
+      "package": "konva",
+      "version": "10.11.0",
+      "source": "node_modules/konva/konva.min.js",
+      "file": "konva-10.11.0.local.js",
+      "sha256": "cb785ecab6db13c5f444751d1bfb13a8e0bd024539ad6c0801addd7642fb53d2"
+    },
+    {
+      "package": "motion",
+      "version": "14.14.0",
+      "source": "node_modules/motion/dist/motion.js",
+      "file": "motion-14.14.0.local.js",
+      "sha256": "521cfef8910fdd997463ea9881d4b790e017331e3d2f79c02adfc4d5fe1f2cae"
+    },
+    {
+      "package": "tabulator-tables",
+      "version": "6.7.1",
+      "source": "node_modules/tabulator-tables/LICENSE",
+      "file": "LICENSE-tabulator-tables-LICENSE",
+      "sha256": "191a2ee554684e1064c897b432f0e1bc6dfa714ca045d3f6ea2cf692cbd398b7"
+    },
+    {
+      "package": "tom-select",
+      "version": "2.7.0",
+      "source": "node_modules/tom-select/LICENSE",
+      "file": "LICENSE-tom-select-LICENSE",
+      "sha256": "f15dc64ea1f373c8af0ee7c020064360497addf335c9c2bcf27c3a6f56a6f0bd"
+    },
+    {
+      "package": "@orchidjs/unicode-variants",
+      "version": "1.2.2",
+      "source": "node_modules/@orchidjs/unicode-variants/LICENSE",
+      "file": "LICENSE-orchidjs-unicode-variants-LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "package": "@orchidjs/sifter",
+      "version": "1.1.0",
+      "source": "node_modules/@orchidjs/sifter/README.md",
+      "file": "LICENSE-orchidjs-sifter-README.md",
+      "sha256": "06caee2eabc7d12934bc98e515e75363e96c6ab1420876b3c5f1a61a6eed2cf0"
+    },
+    {
+      "package": "dockview-core",
+      "version": "8.10.0",
+      "source": "node_modules/dockview-core/LICENCE.md",
+      "file": "LICENSE-dockview-core-LICENCE.md",
+      "sha256": "1d56757fdc06c9b33c0f80821efe4f4b11960dd7fb6544232cff61752101f513"
+    },
+    {
+      "package": "konva",
+      "version": "10.11.0",
+      "source": "node_modules/konva/LICENSE",
+      "file": "LICENSE-konva-LICENSE",
+      "sha256": "7190132c82df30243dc2ba512c9509ea3b629329b4266e9f2c3b5dbd04029613"
+    },
+    {
+      "package": "motion",
+      "version": "14.14.0",
+      "source": "node_modules/motion/LICENSE.md",
+      "file": "LICENSE-motion-LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "package": "framer-motion",
+      "version": "14.14.0",
+      "source": "node_modules/framer-motion/LICENSE.md",
+      "file": "LICENSE-framer-motion-LICENSE.md",
+      "sha256": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32"
+    },
+    {
+      "package": "motion-dom",
+      "version": "14.14.0",
+      "source": "node_modules/motion-dom/LICENSE.md",
+      "file": "LICENSE-motion-dom-LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "package": "motion-utils",
+      "version": "14.7.0",
+      "source": "node_modules/motion-utils/LICENSE.md",
+      "file": "LICENSE-motion-utils-LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "package": "tslib",
+      "version": "2.9.1",
+      "source": "node_modules/tslib/LICENSE.txt",
+      "file": "LICENSE-tslib-LICENSE.txt",
+      "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    },
+    {
+      "package": "tslib",
+      "version": "2.9.1",
+      "source": "node_modules/tslib/CopyrightNotice.txt",
+      "file": "LICENSE-tslib-CopyrightNotice.txt",
+      "sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b"
+    }
+  ],
+  "note": "Installed snapshot, not tarball SRI; Sifter README preserved with Apache license text from same-license dependency; redistribution legal/security review still pending."
+}

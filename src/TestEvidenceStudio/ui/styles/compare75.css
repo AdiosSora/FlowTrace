@@ -1,0 +1,32 @@
+/* v0.75 段階5: 証跡の比較スライダー（scripts/compare75.js）。新しい CSS なので current 層に入れる */
+@layer current {
+.cmp75Bar { display: inline-flex; width: fit-content; gap: 2px; margin: 8px 0; padding: 2px; border: 1px solid #cfd9e3; border-radius: 7px; background: #fff; }
+.cmp75Bar button { min-height: 28px; padding: 3px 10px; border: 0; border-radius: 5px; background: transparent; font-size: 12px; white-space: nowrap; }
+.cmp75Bar button[aria-pressed="true"] { background: #e6eefb; color: #245cbd; font-weight: 650; }
+.cmp75Bar button:focus-visible { outline: 2px solid #245cbd; outline-offset: 1px; }
+
+.previewGrid29[data-cmp75="slide"] img, .previewGrid29[data-cmp75="diff"] img { display: none !important; }
+.cmp75Stage { --cmp75: 50%; display: grid; gap: 8px; }
+.cmp75Stage[hidden], .cmp75Stage [hidden] { display: none !important; }
+.cmp75View { position: relative; width: fit-content; max-width: 100%; overflow: hidden; border: 1px solid #cfd9e3; border-radius: 8px; background: #f3f6fa; }
+/* 前回の画像の大きさを枠にし、今回の画像はその上に同じ大きさで重ねる */
+.cmp75View .cmp75Old { display: block; width: auto; height: auto; max-width: 100%; max-height: 50vh; }
+.cmp75View .cmp75New { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left top; }
+/* 重ねて比べる：境目より右に今回を見せる */
+.cmp75Stage[data-mode75="slide"] .cmp75New { clip-path: inset(0 0 0 var(--cmp75)); }
+.cmp75Handle { position: absolute; top: 0; bottom: 0; left: var(--cmp75); width: 2px; margin-left: -1px; background: #245cbd; box-shadow: 0 0 0 1px rgb(255 255 255 / 80%); pointer-events: none; }
+.cmp75Tag { position: absolute; top: 8px; padding: 2px 8px; border-radius: 4px; background: rgb(27 39 51 / 72%); color: #fff; font-size: 12px; pointer-events: none; }
+.cmp75Tag.l { left: 8px; }
+.cmp75Tag.r { right: 8px; }
+/* 違いを強調：差の合成で、変わらない所は黒、変わった所だけ明るくなる */
+.cmp75Stage[data-mode75="diff"] .cmp75New { mix-blend-mode: difference; }
+.cmp75Stage[data-mode75="diff"] .cmp75Handle, .cmp75Stage[data-mode75="diff"] .cmp75Tag { display: none; }
+.cmp75Range { width: 100%; accent-color: #245cbd; }
+.cmp75Empty { margin: 0; color: #4d5d6e; font-size: 13px; }
+/* 暗い配色 */
+[data-theme62="dark"] .cmp75Bar { border-color: #3c4859; background: #202833; }
+[data-theme62="dark"] .cmp75Bar button { color: #e3e9f0; }
+[data-theme62="dark"] .cmp75Bar button[aria-pressed="true"] { background: #2b3d5c; color: #cfe0ff; }
+[data-theme62="dark"] .cmp75View { border-color: #3c4859; background: #141a22; }
+[data-theme62="dark"] .cmp75Empty { color: #aebbc9; }
+}

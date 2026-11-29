@@ -1,0 +1,23 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from ui_source import load_ui
+import shutil,os,time
+R=Path(__file__).resolve().parents[1]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox']);pg=b.new_page(viewport={'width':1440,'height':900});errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.set_default_timeout(8000)
+ pg.set_content(load_ui(R/'src/TestEvidenceStudio/ui/index.html').replace('<head>','<head><script>const mem42=new Map();Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem42.get(k)||null,setItem:(k,v)=>mem42.set(k,v),removeItem:k=>mem42.delete(k)}});</script>',1))
+ assert pg.locator('.home42').is_visible();assert pg.evaluate('D.scenarios[0].no')==1
+ pg.evaluate('''()=>{D=blankProject();sid=D.scenarios[0].id;ensureData();D.dismiss25=true;let nodes=['a','b','c','d','x'].map(id=>({id,target:'画面'+id,feature:'表示',group:'観察',type:'画面'}));let edges=[['a','b'],['b','c'],['c','d'],['b','x'],['x','d'],['c','b']].map(([from,to],i)=>({id:'e'+i,from,to,type:'画面遷移',def:transitionDef31(nodes.find(n=>n.id===from),'担当','検証','操作'+i,'期待結果'+i,'image')}));D.assets31={version:1,nodes,edges,flows:[],changes:[]};setPage('assets');assetMenu31('edges')}''')
+ pg.wait_for_selector('.grouped40[data-layout40=ready]',timeout=20000)
+ pg.locator('[data-mode53=test]').click();mode=pg.get_by_label('経路選択モード');mode.select_option('path')
+ pg.locator('[data-diagram-node31=a]').click();pg.locator('[data-diagram-node31=d]').click();assert pg.locator('#routeChoices42 button').count()>=2;pg.locator('#routeChoices42 .branchCard56').filter(has_text='画面c').first.click();pg.locator('#branchConfirm56').click();assert '画面d' in pg.locator('#routeStatus42').inner_text();pg.locator('#routeAdd42').click();assert pg.evaluate('D.basket42[0].refs.join(",")')=='e0,e1,e2';assert pg.evaluate('page')=='assets';print('PASS ordered branch selection and basket without navigation',flush=True)
+ pg.locator('#routeTools42 button').filter(has_text='解除').click();mode.select_option('trace');pg.locator('[data-zoom32=fit]').click();pg.wait_for_timeout(200);
+ # Pointer movement across a known connected node pair (direct edge or node snap).
+ a=pg.locator('[data-diagram-node31=a]').bounding_box();bb=pg.locator('[data-diagram-node31=b]').bounding_box();pg.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2);pg.mouse.down();pg.mouse.move(bb['x']+bb['width']/2,bb['y']+bb['height']/2,steps=16);pg.mouse.up();assert not pg.locator('#routeAdd42').is_disabled();pg.locator('#routeAdd42').click();print('PASS pointer trace from a to b',flush=True)
+ pg.evaluate('ux42.addCandidates([ux42.makeRoute(["e0","e1","e5","e1","e2"])])');assert pg.evaluate('D.basket42.length')==3;assert pg.evaluate('ux42.resolve(D.basket42[2]).map(x=>x.id).join(",")')=='e0,e1,e5,e1,e2';print('PASS loop occurrences preserved',flush=True)
+ pg.locator('#basketButton42').click();assert pg.locator('.basketRow42').count()==3;pg.screenshot(path=str(R/'tests/ui42_basket.png'));pg.get_by_role('button',name='選択分を登録する…').click();pg.locator('#dlg [name=mode]').select_option('each');pg.screenshot(path=str(R/'tests/ui42_preview.png'));pg.locator('#dlg [type=submit]').click();assert pg.evaluate('D.basket42.length')==0;assert pg.evaluate('page')=='assets';assert pg.evaluate('D.scenarios.slice(-3).map(s=>ordered(s).length).join(",")')=='3,1,5';assert pg.evaluate('D.scenarios.slice(-3).every(s=>ordered(s).every(q=>q.c.shots.length===0&&q.c.expected.every(e=>!e.result)))');print('PASS atomic batch, ordered new trials, no evidence/verdict inherited',flush=True)
+ pg.evaluate('ux42.addCandidates([ux42.makeRoute(["e0"])])');pg.evaluate('save();window.saved42=JSON.parse(localStorage.getItem(KEY));D=blankProject();sid=D.scenarios[0].id;render()');assert pg.evaluate('D.basket42.length')==0;pg.evaluate('D=validateBackup(saved42);sid=D.scenarios[0].id;render()');assert pg.evaluate('D.basket42.length')==1;pg.evaluate('D.assets31.edges=D.assets31.edges.filter(e=>e.id!=="e0")');assert pg.evaluate('(()=>{try{ux42.resolve(D.basket42[0]);return false}catch{return true}})()');print('PASS project isolation, saved basket reload and reference error',flush=True)
+ pg.evaluate('setPage("home42")');pg.screenshot(path=str(R/'tests/ui42_home.png'))
+ for w,h in [(1280,720),(1366,768),(1920,1080),(2560,1440),(960,540),(640,360)]:
+  pg.set_viewport_size({'width':w,'height':h}); assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(w,h,pg.evaluate('document.documentElement.scrollWidth'));print('PASS home viewport',w,h,flush=True)
+ assert not errors,errors;print('PASS no JS exceptions',flush=True);b.close()

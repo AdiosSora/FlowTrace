@@ -1,0 +1,20 @@
+/* v0.75 段階4: 画面遷移図のツールバー（D-2・D-8・D-9）。新しい CSS なので current 層に入れる（styles/layers75.css）
+   ボタンの間隔は legacy 層の gap（!important）が強く CSS では変えられないため、diagram75.js が style 属性で詰める */
+@layer current {
+/* D-2: 折り返す幅では、ボタンの文字を画面から隠してアイコンだけにする（読み上げには残す）。モードの切り替えは文字のまま */
+.floatingTools54.dense75 :is(#addScreen49, #graphFind46, [data-zoom32="fit"]) > .toolLabel54 {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* D-9: 線を引くメニューの補足 */
+.connectMenu75 .menuTip75 {
+  margin: 6px 4px 2px; max-width: 260px; font-size: 12px; line-height: 1.5; color: var(--muted, #5b6672);
+}
+
+/* D-8: 編集モードでは、機能の右の○を押してドラッグできることを分かるようにする */
+.diagramCanvas32[data-mode53=edit] .featurePort40 > circle { cursor: crosshair; transition: r .12s ease; }
+.diagramCanvas32[data-mode53=edit] .featurePort40:hover > circle { r: 6; stroke-width: 2.2; }
+@media (prefers-reduced-motion: reduce) {
+  .diagramCanvas32[data-mode53=edit] .featurePort40 > circle { transition: none; }
+}
+}

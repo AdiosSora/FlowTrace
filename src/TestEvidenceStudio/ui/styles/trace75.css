@@ -1,0 +1,49 @@
+/* v0.75 段階5: 画面遷移図で試験の進み具合をたどる（scripts/trace75.js）。新しい CSS なので current 層に入れる */
+@layer current {
+/* 試験実施画面: 位置の表示（2 / 6）の手前に小さな地図 */
+.r73-crumb .trace75 { margin-left: auto; position: relative; display: inline-flex; }
+.r73-crumb .trace75 + .r73-pos { margin-left: 8px; }
+.trace75Mini {
+  display: inline-flex; align-items: center; width: 76px; height: 24px; padding: 1px 3px;
+  border: 1px solid var(--r73-line, #d5dde7); border-radius: 6px; background: var(--r73-surface, #fff); cursor: pointer;
+}
+.trace75Mini:hover, .trace75Mini[aria-expanded="true"] { border-color: var(--r73-primary, #245cbd); }
+.trace75Mini:focus-visible { outline: 2px solid var(--r73-primary, #245cbd); outline-offset: 2px; }
+.trace75Mini .trace75Svg { width: 100%; height: 100%; }
+.trace75Svg line { stroke-width: 2.5px; stroke-linecap: round; }
+.trace75Mini .trace75Svg line { stroke-width: 1.5px; }
+.trace75Svg rect { fill: var(--r73-bg, #f3f6fa); stroke: var(--r73-ink3, #8b9db1); stroke-width: 1px; }
+.trace75Svg text { fill: var(--r73-ink, #1b2733); text-anchor: middle; }
+.trace75Svg [data-st75="ok"], .trace75Legend i[data-st75="ok"] { stroke: var(--r73-ok, #087e69); background: var(--r73-ok, #087e69); }
+.trace75Svg [data-st75="ng"], .trace75Legend i[data-st75="ng"] { stroke: var(--r73-ng, #b42332); background: var(--r73-ng, #b42332); }
+.trace75Svg [data-st75="hold"], .trace75Legend i[data-st75="hold"] { stroke: var(--r73-hold, #a45b08); background: var(--r73-hold, #a45b08); }
+.trace75Svg [data-st75="pending"], .trace75Legend i[data-st75="pending"] { stroke: var(--r73-primary, #245cbd); background: var(--r73-primary, #245cbd); }
+.trace75Svg [data-st75="missing"] { stroke: var(--r73-ink3, #8b9db1); stroke-dasharray: 4 4; opacity: .6; }
+/* 実施中の遷移と、操作する画面 */
+.trace75Svg line.cur75 { stroke-width: 5px; filter: drop-shadow(0 0 3px #f5b400); }
+.trace75Mini .trace75Svg line.cur75 { stroke-width: 3px; }
+.trace75Svg rect.here75 { fill: #fff4cc; stroke: #d99a00; stroke-width: 2px; }
+.trace75Legend i.cur75 { background: #f5b400; box-shadow: 0 0 4px #f5b400; }
+
+.trace75Pop {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 380px; padding: 12px;
+  border: 1px solid var(--r73-line, #d5dde7); border-radius: 10px; background: var(--r73-surface, #fff);
+  box-shadow: 0 10px 30px rgb(15 30 50 / 18%); color: var(--r73-ink, #1b2733); font-size: 13px;
+}
+.trace75Top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.trace75Top span { color: var(--r73-ink2, #4d5d6e); font-size: 12px; }
+.trace75Pop .trace75Svg { display: block; width: 100%; height: 200px; border-radius: 6px; background: var(--r73-bg, #f3f6fa); }
+.trace75Legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 0; color: var(--r73-ink2, #4d5d6e); font-size: 12px; }
+.trace75Legend i { display: inline-block; width: 14px; height: 4px; margin-right: -6px; border-radius: 2px; }
+.trace75Act { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+
+/* 画面遷移図: 実施中の試験の遷移と画面を光らせる */
+.grouped40 svg .trace75Cur > path:not([stroke="transparent"]) { stroke-width: 4px; filter: drop-shadow(0 0 2px #f5b400) drop-shadow(0 0 6px #f5b400); }
+.grouped40 svg .trace75Here > rect:first-of-type { stroke: #d99a00; stroke-width: 3px; filter: drop-shadow(0 0 6px rgb(245 180 0 / 70%)); }
+html[data-motion58]:not([data-motion58="off"], [data-motion58="minimal"]) .grouped40 svg .trace75Cur > path:not([stroke="transparent"]),
+html[data-motion58]:not([data-motion58="off"], [data-motion58="minimal"]) .trace75Svg line.cur75 { animation: trace75Glow 1.6s ease-in-out infinite; }
+@keyframes trace75Glow { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .grouped40 svg .trace75Cur > path, .trace75Svg line.cur75 { animation: none !important; }
+}
+}

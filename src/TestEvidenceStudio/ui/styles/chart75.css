@@ -1,0 +1,12 @@
+/* v0.75 段階5: 進み具合のグラフ（scripts/chart75.js）。新しい CSS なので current 層に入れる */
+@layer current {
+.chart75 { margin: 0 0 15px; }
+.chart75 h2 { margin: 0 0 4px; font-size: 15px; }
+.chart75Note, .chart75Sum, .chart75Empty { margin: 0 0 8px; color: #4d5d6e; font-size: 13px; }
+.chart75Sum { color: inherit; font-weight: 600; }
+.chart75Plot { width: 100%; min-height: 220px; }
+.chart75 .uplot { font-family: inherit; }
+.chart75 .u-legend { font-size: 12px; }
+/* 暗い配色 */
+[data-theme62="dark"] .chart75Note, [data-theme62="dark"] .chart75Empty { color: #aebbc9; }
+}

@@ -1,0 +1,16 @@
+/* v0.75 段階2: この行と最後の閉じ括弧で、ファイル全体を legacy 層に入れる（層の順番は styles/layers75.css） */
+@layer legacy {
+html[data-motion58]:not([data-motion58=off]) button,html[data-motion58]:not([data-motion58=off]) summary{transition:background-color 110ms ease,color 110ms ease,border-color 110ms ease,box-shadow 110ms ease}
+html[data-motion58]:not([data-motion58=off]) input,html[data-motion58]:not([data-motion58=off]) select,html[data-motion58]:not([data-motion58=off]) textarea{transition:border-color 120ms ease,box-shadow 120ms ease}
+html[data-motion58]:not([data-motion58=off]) button:not(:disabled):active{box-shadow:inset 0 0 0 2px #365f9d28!important}
+html[data-motion58]:not([data-motion58=off]) .diagramPick31>rect,html[data-motion58]:not([data-motion58=off]) [data-screen40]>rect,html[data-motion58]:not([data-motion58=off]) .edge40>path:not([stroke=transparent]){transition:stroke 100ms ease,fill 100ms ease,opacity 100ms ease}
+.diagram31 .alignGuides58 line{stroke:#d27813;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.diagram31 [data-screen40].connectTarget58>rect:first-of-type{stroke:#16826e!important;stroke-width:3px!important;fill:#e7f6f0!important}.diagram31 .connectTarget58>.titleInput44{fill:#16826e;stroke:#fff;stroke-width:2.5}
+.diagram31 .replayDot58{fill:#16826e;stroke:white;stroke-width:2;pointer-events:none;filter:drop-shadow(0 0 2px #16826e99)}
+.diagramCanvas32 .replayHUD58{position:absolute;top:9px;left:10px;max-width:calc(100% - 34px);z-index:24;display:flex;gap:8px;align-items:center;background:white;border:1px solid #b8c9d9;border-radius:7px;padding:5px 7px;box-shadow:0 3px 12px #26384d20;font-size:12px;pointer-events:auto}.replayHUD58 span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.replayHUD58 button{min-height:26px;flex:none}
+#mini43 canvas{cursor:grab}#mini43 canvas:active{cursor:grabbing}
+html[data-motion58=off] *,html[data-motion58=off] *::before,html[data-motion58=off] *::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+.donut48{position:relative}.donut48 .progressRing58{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.donut48>b{position:relative;z-index:1}.diagram31 svg.semantic58 .featurePort40>text{visibility:hidden}.diagram31 svg.semantic58 .featurePort40>rect{fill:#eef2f6}
+
+} /* @layer legacy */

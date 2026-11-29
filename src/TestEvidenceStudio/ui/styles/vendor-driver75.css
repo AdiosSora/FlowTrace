@@ -1,0 +1,2 @@
+/* v0.75 段階2: 同梱ライブラリの CSS は書き換えず、読み込むときに legacy 層に入れる（読み込み順は元のまま） */
+@import url("../vendor/driver-1.14.0.local.css") layer(legacy);

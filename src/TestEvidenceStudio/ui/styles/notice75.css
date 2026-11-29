@@ -1,0 +1,13 @@
+/* v0.75 段階2: このファイルの CSS は層（@layer）に分けて入れる。層の順番は styles/layers75.css。
+   legacy 層の部分 … v0.74 までの CSS と詳細度で競り合っている宣言。current 層に移すと見た目が変わるので、元の書き方（!important を含む）のまま残した。
+   current 層の部分 … 古い CSS より常に優先される。新しい宣言はここに書き、!important は使わない。 */
+@layer legacy {
+.noticeHost75 { position: relative; }
+.noticeHost75 > .assetNotice312[data-hint75] { position: absolute; z-index: 40; left: 50%; transform: translateX(-50%); max-width: min(640px, calc(100% - 32px)); margin: 0; box-shadow: 0 6px 18px rgba(60, 45, 10, .18); pointer-events: none; }
+.fbStepCard71.fbStepBad75 { outline: 2px solid #c62828; outline-offset: 2px; background: #fff5f5; }
+} /* @layer legacy */
+
+@layer current {
+/* v0.75 D-12: 案内の帯は図に重ねて出し、図の位置をずらさない（位置は notice75.js が図の上端に合わせる） */
+/* v0.75 F-4: 試験へ変換できない手順（担当が未指定）を赤枠で示す */
+} /* @layer current */

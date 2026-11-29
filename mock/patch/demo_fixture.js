@@ -1,0 +1,18 @@
+
+(function(){
+ const nodes=[['m1','開花メモ編集画面','書きかえ','観察の記録','画面'],['m2','観察地点の地図','地点を選ぶ','観察の記録','画面'],['m3','葉の形くらべ画面','見くらべ','見分けの手がかり','画面'],['m4','観察メモの表','データ確認','見分けの手がかり','DB'],['m5','季節アルバム画面','並べ替え','ふりかえり','画面']].map(([id,target,feature,group,type])=>({id,target,feature,group,type}));
+ const defs=[[1,'観察係','地図の目じるしを押して、その地点の開花メモを呼び出す',['押した地点の名前がメモの見出しになる','前に観察した日が参考として読める','写真のない地点では空の枠が出る']],[0,'観察係','咲き具合を選び直して、下書きのまま残す',['下書きの札がメモに付く','開き直しても選び直した咲き具合が読める']],[2,'図鑑係','二枚の葉の写真を左右に並べて、違う所を丸で囲む',['丸は囲んだ側の写真だけに付く']],[3,'図鑑係','手がかりのテーブルをメモ番号で絞り込んで中身を読む',['丸で囲んだ所の説明が行に入っている','説明を書いた役が図鑑係になっている','下書きの行は別の行として残っている']],[0,'まとめ係','アルバムに載せたいメモへ季節の目じるしを付ける',['目じるしの季節名がメモの見出しに並ぶ']],[2,'まとめ係','見くらべた二枚から一枚を選び、掲載用の画像ファイルを出力する',['選んだ写真に掲載の印が付く','選ばなかった写真も見くらべの欄に残る']]].map(([i,actor,op,checks])=>{let d=transitionDef31(nodes[i],actor,'結合試験環境',op,checks[0],i===3?'table':'image');d.checks=checks;d.steps=checks.map((check,k)=>({...d.steps[0],check,sameOperation24:k>0}));return d});
+ const edges=[[1,0,'画面遷移',0],[0,2,'業務引継ぎ',1],[0,3,'DB確認',4],[2,3,'DB確認',2],[3,4,'呼出',3],[2,4,'業務引継ぎ',5]].map(([a,b,type,k],i)=>({id:'edge'+i,from:nodes[a].id,to:nodes[b].id,type,def:clone(defs[k])}));
+ const model={version:1,nodes,edges,flows:[{id:'flow1',name:'地点の花を記録してアルバムにまとめる',actions:defs}],changes:[{id:'change1',name:'花の色を色見本で選ぶ見直し',description:'花の色の書き方を色見本の選択に改める。以前の色の言葉が残るメモの扱いも合わせて確かめる。',impacts:[{node:'m1',kind:'直接影響',reason:'色の欄が色見本に置き換わる'},{node:'m3',kind:'間接影響',reason:'並べた写真の横に出る色の名前'},{node:'m5',kind:'間接影響',reason:'前の年の写真に付く色の説明'},{node:'m2',kind:'回帰試験',reason:'地点からメモを呼び出す動きは変わらないか'},{node:'m4',kind:'未確認',reason:'以前の色の言葉を置き換えるかどうか'}]}]};
+ D=blankProject();D.project='UIレビュー用・架空の植物観察ノート';sid=D.scenarios[0].id;ensureData();D.dismiss25=true;S().name='開花の記録とふりかえり（レビュー用）';validateAssets31(model);D.assets31=model;
+ import31([{id:'flow1',type:'flow',defs}], 'change1');assetChange31='change1';selection=ordered()[1].c.id;setPage('design');save();
+ const ctx=()=>{let c=currentCase(),q=typeof ordered==='function'?ordered().find(x=>x.c.id===selection):null;let title={design:'試験準備',run:'試験実施',summary:'サマリー',io:'入出力',assets:({nodes:'対象・機能グループ',edges:'画面遷移図',flows:'業務遷移図',changes:'改修・影響範囲',add:'試験に追加',exchange:'資産の入出力'})[assetTab31]||'システム情報'}[page]||page; if(!$('editorOverlay').hidden)title='画像編集';return {screen:title,scenario:S()?.name||'',step:page==='run'&&q?q.num+' '+q.c.action:'',viewport:innerWidth+'×'+innerHeight,form:document.querySelector('#assetForm312 h2, #dlg[open] h2')?.textContent||''}};
+ window.reviewContext=ctx;
+ let picking=false;
+ window.reviewPick=()=>{picking=true;document.documentElement.style.cursor='crosshair';};
+ window.reviewCancelPick=()=>{picking=false;document.documentElement.style.cursor='';};
+ document.addEventListener('click',e=>{if(!picking)return;e.preventDefault();e.stopImmediatePropagation();window.reviewCancelPick();let el=e.target.closest('button,input,textarea,select,a,[data-diagram-node31],[data-diagram-edge31],label')||e.target;let text=(el.getAttribute('aria-label')||el.getAttribute('title')||el.innerText||el.textContent||el.tagName).trim().replace(/\s+/g,' ').slice(0,180);parent.postMessage({type:'reviewPicked',context:ctx(),target:text,element:el.id?'#'+el.id:el.dataset.act?'data-act='+el.dataset.act:el.tagName,point:Math.round(e.clientX)+', '+Math.round(e.clientY)},'*');},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picking){window.reviewCancelPick();parent.postMessage({type:'reviewCancel'},'*')}});
+ const marker=document.querySelector('header .tag');if(marker)marker.textContent='v0.34 PoC';
+ parent.postMessage({type:'reviewReady'},'*');
+})();

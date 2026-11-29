@@ -1,0 +1,223 @@
+/* v0.75 段階2: このファイルの CSS は層（@layer）に分けて入れる。層の順番は styles/layers75.css。
+   legacy 層の部分 … v0.74 までの CSS と詳細度で競り合っている宣言。current 層に移すと見た目が変わるので、元の書き方（!important を含む）のまま残した。
+   current 層の部分 … 古い CSS より常に優先される。新しい宣言はここに書き、!important は使わない。 */
+@layer legacy {
+body { color: var(--ft-ink); background: var(--ft-bg); }
+html body.shell54 header.top, html body header.top { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important; grid-template-rows: 1fr !important; height: var(--ft-bar) !important; min-height: var(--ft-bar) !important; max-height: var(--ft-bar) !important; padding: 0 12px 0 16px !important; gap: 8px !important; align-items: center !important; box-sizing: border-box !important; }
+html body.shell54 header.top > .ft-header-left, html body header.top > .ft-header-left { grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important; }
+html body.shell54 header.top > #ftSteps, html body header.top > #ftSteps { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; }
+html body.shell54 header.top > .row, html body header.top > .row { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; gap: 3px !important; }
+.ft-brand { border: 0; border-radius: 8px; }
+.ft-brand:hover { background: var(--ft-line2); }
+.ft-steps { gap: 2px; }
+.ft-step { min-height: 0; padding: 0 8px; margin: 0; border-radius: 8px; font: 500 13px/1 var(--ft-font); }
+.ft-step:hover { color: var(--ft-ink) !important; background: var(--ft-line2) !important; }
+.ft-step[aria-current=page] { font-weight: 700; }
+.ft-step svg.ico { width: 16px; height: 16px; }
+.ft-step .ft-n.done { background: var(--ft-ok-bg); color: var(--ft-ok); }
+html body.shell54 #sub, html body #sub.sub { background: var(--ft-surface) !important; height: 40px !important; min-height: 40px !important; max-height: 40px !important; padding: 0 16px !important; box-sizing: border-box !important; align-items: center !important; }
+html body.homePage43 #sub .sub-left { display: flex !important; }
+/* review34.css の .clean291 .legend34 が !important で出すので、凡例を隠す指定は legacy 層にも要る */
+.diagramCanvas32 > .legend34:not(:has(.routeWarn34)) { display: none !important; }
+#main button, #sub button, header.top button, #dlg button { border-radius: var(--ft-radius); }
+#main button.primary:not(.assetNav312 > *, .summaryTabs48 > *), #sub button.primary, #dlg button.primary, #dlg [type=submit] { background: var(--ft-primary) !important; border-color: var(--ft-primary) !important; color: #fff !important; }
+#main button.primary:not(.assetNav312 > *, .summaryTabs48 > *):hover, #sub button.primary:hover, #dlg button.primary:hover, #dlg [type=submit]:hover { background: var(--ft-primary-hover) !important; border-color: var(--ft-primary-hover) !important; }
+#main button.danger, #dlg button.danger { color: var(--ft-ng) !important; border-color: color-mix(in srgb, var(--ft-ng) 40%, var(--ft-line)) !important; }
+#main :focus-visible, #sub :focus-visible, header.top :focus-visible, #dlg :focus-visible { outline: 2px solid var(--ft-accent) !important; }
+#main .panel, #main .card { border-radius: 8px; }
+#dlg::backdrop { background: rgba(18,48,78,.38); backdrop-filter: blur(2px); }
+.run73 .r73-btn.primary:hover:not([disabled]) { background: var(--ft-primary-hover); border-color: var(--ft-primary-hover); }
+/* ヘッダーの左・中央・右が重ならないように、幅に合わせて順にたたむ（開始ガイドはアイコンにし、名前は title に残す） */
+@media (max-width: 1640px) {
+  header.top [data-act="home25"] .ft-hdr-label { display: none; }
+  html body header.top > .row > [data-act="home25"] { width: 32px; padding: 0 !important; justify-content: center; }
+}
+@media (max-width: 1480px) {
+  .ft-step .ft-label { display: none; }
+  .ft-step { padding: 0 8px; }
+  #workspaceName54 { max-width: 120px; }
+}
+/* 左右を同じ幅にすると右側が入らないので、右の列の幅を固定する（かごの有無で中央がずれないように auto にしない） */
+@media (min-width: 1000px) and (max-width: 1280px) {
+  html body.shell54 header.top, html body header.top { grid-template-columns: minmax(0, 1fr) auto 444px !important; }
+  /* 1000px の「試験実施中」でもプロジェクト名が中央メニューに重ならないように詰める */
+  html body header.top #ftHeaderLeft { gap: 4px !important; }
+}
+@media (max-width: 999px) {
+  html body.shell54 header.top, html body header.top { grid-template-columns: minmax(0, 1fr) auto auto !important; }
+}
+@media (max-width: 860px) {
+  .ft-brand b { display: none; }
+  .ft-step .ft-n { display: none; }
+  header.top #saveLabel { display: none; }
+}
+html body header.top #workspaceName54 { margin-left: 0; }
+html body header.top > .row > button, html body header.top > .row > details > summary { padding: 0 8px !important; border: 1px solid transparent !important; background: transparent !important; color: var(--ft-ink2) !important; }
+html body header.top > .row > button:hover, html body header.top > .row > details > summary:hover { background: var(--ft-line2) !important; color: var(--ft-ink) !important; }
+html body header.top > .row > #paletteButton41,
+html body header.top > .row > #settings,
+html body header.top > .row > .globalMenu45 > summary { width: 32px !important; min-width: 32px !important; padding: 0 !important; justify-content: center; }
+html body header.top #manualSave42 { background: var(--ft-primary) !important; border-color: var(--ft-primary) !important; color: #fff !important; font-weight: 600; padding: 0 9px !important; }
+html body header.top #manualSave42:hover { background: var(--ft-primary-hover) !important; border-color: var(--ft-primary-hover) !important; color: #fff !important; }
+html[data-theme62=dark] body header.top #manualSave42 { background: #285E9E !important; border-color: #285E9E !important; color: #fff !important; }
+html[data-theme62=dark] body header.top #manualSave42:hover { background: #2F6DB5 !important; border-color: #2F6DB5 !important; }
+html body header.top #basketButton42[hidden] { display: none !important; }
+html body header.top.running78 > .row > button,
+html body header.top.running78 > .row > details > summary { color: #fff !important; border-color: transparent !important; background: transparent !important; }
+html body header.top.running78 > .row > button:hover,
+html body header.top.running78 > .row > details > summary:hover { background: rgba(255,255,255,.16) !important; color: #fff !important; }
+html body header.top.running78 #manualSave42 { background: rgba(0,0,0,.24) !important; border-color: rgba(255,255,255,.45) !important; color: #fff !important; }
+html body header.top.running78 #manualSave42:hover { background: rgba(0,0,0,.36) !important; color: #fff !important; }
+html body header.top.running78 #saveLabel:not([data-state=pending]):not([data-state=error]),
+html body header.top.running78 #ftPageTitle { color: #fff !important; background: transparent !important; border-color: transparent !important; }
+html body header.top.running78 .ft-brand:hover { background: rgba(255,255,255,.16); }
+header.top .globalMenu45 > summary { font-size: 0 !important; }
+html body header.top #basketButton42[data-count69]:not([data-count69="0"]) { background: var(--ft-accent-soft) !important; color: var(--ft-primary) !important; }
+html body .assetNav312, html body .summaryTabs48 { align-items: flex-end; gap: 2px; }
+html body .assetNav312 > button, html body .summaryTabs48 > button { min-height: 0; margin: 0; font: 500 13px/1 var(--ft-font) !important; }
+html body .assetNav312 > button:hover, html body .summaryTabs48 > button:hover { color: var(--ft-ink) !important; background: var(--ft-surface2) !important; }
+html body .assetNav312 > button[aria-current=page], html body .assetNav312 > button.primary,
+html body .summaryTabs48 > button[aria-pressed=true], html body .summaryTabs48 > button.primary { font-weight: 700 !important; }
+html body .assetNav312 > button svg, html body .summaryTabs48 > button svg { width: 16px; height: 16px; }
+.ft-flash { position: absolute; inset: 0; z-index: 25; background: #fff; pointer-events: none; }
+.ft-confetti { position: fixed; inset: 0; z-index: 9900; pointer-events: none; overflow: hidden; }
+.ft-confetti i { position: absolute; width: 7px; height: 11px; border-radius: 2px; }
+html[data-motion43=on] .r73-btn:active:not([disabled]), html[data-motion43=on] .ft-step:active,
+html[data-motion43=on] #main button.primary:active, html[data-motion43=on] .r73-chip:active { transform: translateY(1px) scale(.98); }
+html[data-motion43=on] .r73-btn, html[data-motion43=on] .ft-step, html[data-motion43=on] .r73-chip { transition: transform .08s var(--ft-ease), background-color .12s, border-color .12s, box-shadow .12s, color .12s; }
+html[data-motion58=rich] .r73-act .r73-btn.primary { animation: ft-breathe 2.4s var(--ft-ease) infinite; }
+html[data-motion58=rich] .r73-j.focus { animation: ft-breathe 2.4s var(--ft-ease) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .r73-act .r73-btn.primary, .r73-j.focus { animation: none !important; }
+}
+} /* @layer legacy */
+
+@layer current {
+/* FlowTrace v0.74 共通デザイン
+   全画面で同じ配色・文字・部品の規格を使うための土台。最後に読み込み、従来の個別スタイルの上に効かせる。
+   - 配色：アイコンの紺（ノード）と青（枠・経路）を軸にする。状態色（OK・NG・保留・不足）は意味があるときだけ使う。
+   - 部品：ボタンの高さは 28 / 32 / 40px、文字は 12 / 13 / 15 / 20px、角丸は 6px、余白は 4 と 8 の倍数。 */
+:root { --ft-navy: #12304E; --ft-primary: #2F6DB5; --ft-primary-hover: #255A96; --ft-accent: #3D9BF0; --ft-accent-soft: #E7F2FD; --ft-bg: #F3F5F8; --ft-surface: #FFFFFF; --ft-surface2: #F8FAFC; --ft-line: #DCE2E9; --ft-line2: #ECEFF3; --ft-ink: #1E2B38; --ft-ink2: #4F5D6B; --ft-ink3: #5B6673; --ft-ok: #2E7D4F; --ft-ok-bg: #E6F4EC; --ft-ng: #C0392B; --ft-ng-bg: #FBE9E7; --ft-hold: #B7791F; --ft-hold-bg: #FFF1D6; --ft-warn: #7A5B00; --ft-warn-bg: #FFF5CD; --ft-radius: 6px; --ft-shadow: 0 1px 2px rgba(18,48,78,.06), 0 4px 14px rgba(18,48,78,.07); --ft-font: "Yu Gothic UI", "Meiryo UI", "Segoe UI", system-ui, sans-serif; --ft-bar: 52px; --ft-ease: cubic-bezier(.2, .8, .2, 1); }
+html[data-theme62=dark] { --ft-navy: #0B1B2C; --ft-primary: #4B8EDB; --ft-primary-hover: #5E9DE4; --ft-accent: #5AB0FF; --ft-accent-soft: #1B3550; --ft-bg: #12181F; --ft-surface: #1A222B; --ft-surface2: #1F2832; --ft-line: #2E3A46; --ft-line2: #26313C; --ft-ink: #E4EAF0; --ft-ink2: #B3BFCA; --ft-ink3: #8995A1; --ft-ok: #6FCF97; --ft-ok-bg: #1D3A2A; --ft-ng: #FF8A80; --ft-ng-bg: #43211F; --ft-hold: #F2C26B; --ft-hold-bg: #43361A; --ft-warn: #F3D77A; --ft-warn-bg: #4A3D10; }
+/* 同じ詳細度の .row > button（inline-flex）に負けると、保存直後の2つの表示が横に並ぶ */
+html body header.top > .row > button.ft-savebtn { display: inline-grid; }
+/* 従来のアクセント色と文字を共通の値にそろえる */
+html { --accent62: var(--ft-primary) !important; }
+body { font-family: var(--ft-font); }
+/* ===== ヘッダー（1段）===== */
+html body.shell54 header.top, html body header.top { align-items: center; }
+/* 現在地は工程の表示で分かるため、従来の見出し帯と空のロゴ枠は出さない */
+header.top > .titleStrip49, header.top > .brand, header.top #pageTitle48, header.top #pageContext48 { display: none; }
+header.top > .row, .ft-brand { flex: none; }
+.ft-header-left { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; overflow: hidden; }
+.ft-page-title { flex: 0 1 auto; min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 10px; border-left: 1px solid var(--ft-line); color: var(--ft-ink); font: 700 14px/1.2 var(--ft-font); }
+header.top.running78 .ft-page-title { border-left-color: rgba(255,255,255,.35); }
+.ft-header-left .runBadge78 { height: 24px; padding: 0 9px; margin-right: 0; font-size: 12px; }
+/* 左ナビ分のずらし（負の余白）を打ち消す */
+html body.shell54, html body { --nav54: 0px; }
+html body header.top, html body #sub, html body #main { margin-left: 0; }
+header.top { width: auto; }
+header.top { height: var(--ft-bar); min-height: var(--ft-bar); padding: 0 12px 0 16px; gap: 8px; background: var(--ft-surface); border-bottom: 1px solid var(--ft-line); box-shadow: none; }
+html { --top34: var(--ft-bar) !important; }
+.ft-brand { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 6px 0 2px; background: none; color: var(--ft-navy); font: 700 15px/1 var(--ft-font); letter-spacing: .02em; cursor: pointer; white-space: nowrap; }
+html[data-theme62=dark] .ft-brand { color: var(--ft-ink); }
+.ft-brand .ft-logo { width: 22px; height: 22px; flex: none; }
+#shellToggle54 { display: none; }
+#workspaceName54 { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 10px; border-left: 1px solid var(--ft-line); color: var(--ft-ink2); font-size: 12px; font-weight: 500; }
+header.top.running78 #workspaceName54 { border-left-color: rgba(255,255,255,.35); }
+/* 作業の工程（ステッパー） */
+.ft-steps { display: flex; align-items: center; margin: 0; padding: 3px; border-radius: 10px; background: var(--ft-bg); }
+.ft-step { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 34px; border: 0; background: transparent; color: var(--ft-ink2); white-space: nowrap; cursor: pointer; box-shadow: none; }
+.ft-step[aria-current=page] { background: var(--ft-surface); color: var(--ft-navy); box-shadow: var(--ft-shadow); }
+html[data-theme62=dark] .ft-step[aria-current=page] { color: var(--ft-ink); }
+.ft-step .ft-n { min-width: 18px; padding: 2px 5px; border-radius: 9px; background: var(--ft-line2); color: var(--ft-ink3); font-size: 11px; font-weight: 600; text-align: center; }
+.ft-step .ft-n.warn { background: var(--ft-warn-bg); color: var(--ft-warn); }
+.ft-step + .ft-step::before { content: ""; position: absolute; left: -2px; top: 50%; width: 2px; height: 2px; border-radius: 50%; background: var(--ft-ink3); opacity: .5; }
+/* 左ナビは工程の表示に置き換える */
+#workspaceNav54 { display: none; }
+body.shell54 #main, body.shell54 #sub { margin-left: 0; left: 0; width: auto; }
+body.shell54 { padding-left: 0; }
+/* サブバー（画面ごとの操作・全画面で高さを 40px に統一） */
+#sub { height: 40px; min-height: 40px; max-height: 40px; padding: 0 16px; border-bottom: 1px solid var(--ft-line); box-sizing: border-box; align-items: center; }
+#sub .sub-left { height: 100%; align-items: center; }
+#sub #navBack34, #sub #navForward48 { height: 28px; min-height: 28px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; margin: 0; }
+#sub #scenario { height: 28px; min-height: 28px; padding: 0 8px; font-size: 13px; margin: 0; }
+#sub .subMenu44 > summary { height: 28px; min-height: 28px; padding: 0 10px; display: inline-flex; align-items: center; box-sizing: border-box; }
+#sub > .row:empty { display: none; }
+#projectName42 { display: none; }
+/* ===== 部品の規格 ===== */
+#main button, #sub button, header.top button, #dlg button { font-family: var(--ft-font); }
+#main input:not([type=checkbox]):not([type=radio]):not([type=range]), #main select, #main textarea,
+#dlg input:not([type=checkbox]):not([type=radio]):not([type=range]), #dlg select, #dlg textarea { border-radius: var(--ft-radius); border-color: var(--ft-line); font-family: var(--ft-font); }
+#main :focus-visible, #sub :focus-visible, header.top :focus-visible, #dlg :focus-visible { outline-offset: 2px; }
+#main h1 { color: var(--ft-ink); font-size: 20px; }
+#main h2 { color: var(--ft-ink); }
+#main .panel, #main .card { border-color: var(--ft-line); }
+/* ダイアログ */
+#dlg { border: 1px solid var(--ft-line); border-radius: 12px; box-shadow: 0 12px 40px rgba(18,48,78,.22); }
+/* 試験実施画面（v0.73）の配色を共通の値に合わせる */
+.run73 { --r73-ink: var(--ft-ink); --r73-ink2: var(--ft-ink2); --r73-ink3: var(--ft-ink3); --r73-navy: var(--ft-navy); --r73-primary: var(--ft-primary); --r73-bg: var(--ft-bg); --r73-surface: var(--ft-surface); --r73-line: var(--ft-line); --r73-line2: var(--ft-line2); --r73-hover: var(--ft-surface2); --r73-sel: var(--ft-accent-soft); --r73-warn-bg: var(--ft-warn-bg); --r73-warn: var(--ft-warn); --r73-ok: var(--ft-ok); --r73-ok-bg: var(--ft-ok-bg); --r73-ng: var(--ft-ng); --r73-ng-bg: var(--ft-ng-bg); --r73-hold: var(--ft-hold); --r73-hold-bg: var(--ft-hold-bg); }
+/* ヘッダー右側は全画面で同じ見た目・位置にそろえる（保存・開始ガイド・かご・検索・ヘルプ・設定） */
+html body header.top #workspaceName54 { position: static; left: auto; transform: none; flex: 0 1 165px; min-width: 0; padding-left: 10px; border-left: 1px solid var(--ft-line); }
+html body header.top > .row { gap: 3px; flex-wrap: nowrap; align-items: center; min-width: 0; }
+html body header.top > .row > button, html body header.top > .row > details > summary { height: 32px; min-height: 0; border-radius: 8px; box-shadow: none; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+header.top #saveLabel { font-size: 11px; padding: 0 4px; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ft-ink2); border: 0; background: transparent; }
+header.top #saveLabel[data-state=pending], header.top #saveLabel[data-state=error] { padding: 2px 6px; border-radius: 6px; font-weight: 600; }
+header.top #saveLabel[data-state=pending] { background: var(--ft-warn-bg); color: var(--ft-warn); border: 1px solid color-mix(in srgb, var(--ft-warn) 45%, transparent); }
+header.top #saveLabel[data-state=pending]::before { content: '● '; }
+header.top #saveLabel[data-state=error] { background: var(--ft-ng-bg); color: var(--ft-ng); border: 1px solid color-mix(in srgb, var(--ft-ng) 45%, transparent); }
+#paletteButton41 > span, #settings .settingsLabel66 { display: none; }
+header.top .globalMenu45 > summary { display: inline-flex; align-items: center; justify-content: center; }
+header.top .globalMenu45 > summary svg { width: 16px; height: 16px; }
+html body header.top #basketButton42[data-count69]:not([data-count69="0"]) { font-weight: 700; }
+header.top .headerDivider69 { display: none; }
+html body header.top .ft-brand { width: auto; min-width: max-content; max-width: none; overflow: visible; padding: 0 6px 0 2px; }
+html body header.top .ft-brand b { font-size: 15px; font-weight: 700; color: inherit; }
+/* ===== 画面題名のヘッダー統一と重複 ? アイコンの解消 ===== */
+.tip291 > summary::before, .tip292 > summary::before { content: none; display: none; }
+/* ページ題名だけの重複 h1 を視覚的に隠し、ヘッダーの FlowTrace 右側に 1 つにまとめる（読み上げ・構造の h1 は保つ） */
+.homeIntro54, #assetForm312 > .head, .flow30 > .head, #review52, #deliver52, #main > .view-in > .between, #main section.panel { position: relative; }
+.homeIntro54 > small,
+.homeIntro54 > h1,
+#assetForm312[data-overview79="1"] > .head .headLead79 > div,
+.flow30 > .head h1,
+.workspace.detail30 > section > .head h1,
+.legacyTitle292,
+#review52 > h1,
+#deliver52 > h1,
+body[data-workspace54="summary"] #main > .view-in > .between > div > h1,
+body[data-workspace54="scenarios"] #main section.panel > .between h1,
+body[data-workspace54="other"] #main section.panel > h1 {
+  position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+#assetForm312[data-overview79="1"] > .head { min-height: 32px; padding: 3px 10px; }
+/* 画面遷移図・業務フロー図の下の凡例を非表示にする（配線失敗の警告 .routeWarn34 だけは残す） */
+.diagramCanvas32 > .legend34:not(:has(.routeWarn34)),
+.diagramCanvas32 > .legend34 > :not(.routeWarn34),
+.diagramCanvas32 > small:not(.legend34),
+.flow21-legend { display: none; }
+/* ===== 画面内のタブ（定義のタブ・品質確認のタブ）を同じ見た目にする =====
+   選択中は塗りつぶさず、太字と下線で示す（塗りつぶしは「主な操作」のボタンだけに使う） */
+html body .assetNav312, html body .summaryTabs48 { display: flex; padding: 0 12px; border: 0; border-bottom: 1px solid var(--ft-line); border-radius: 0; background: var(--ft-surface); box-shadow: none; }
+html body .assetNav312 > button, html body .summaryTabs48 > button { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 0; background: transparent; color: var(--ft-ink2); box-shadow: none; }
+html body .assetNav312 > button[aria-current=page], html body .assetNav312 > button.primary,
+html body .summaryTabs48 > button[aria-pressed=true], html body .summaryTabs48 > button.primary { background: transparent; color: var(--ft-navy); box-shadow: inset 0 -3px 0 var(--ft-accent); }
+html[data-theme62=dark] body .assetNav312 > button[aria-current=page], html[data-theme62=dark] body .summaryTabs48 > button[aria-pressed=true] { color: var(--ft-ink); }
+/* ===== 操作への反応（motion74.js と組み合わせる）===== */
+.r73-work { position: relative; }
+/* 押したときにわずかに沈む */
+/* 次にやる1手は、そっと呼吸するように目立たせる（リッチ設定のみ） */
+@keyframes ft-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(61,155,240,.0); } 50% { box-shadow: 0 0 0 5px rgba(61,155,240,.22); } }
+/* ホームの「サンプルで試す」 */
+.ft-sample { display: flex; align-items: center; gap: 16px; max-width: 1040px; margin: 24px auto; padding: 16px 20px; border: 1px dashed color-mix(in srgb, var(--ft-accent) 55%, var(--ft-line)); border-radius: 10px; background: var(--ft-accent-soft); }
+.ft-sample > div { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.ft-sample b { color: var(--ft-navy); font-size: 15px; }
+html[data-theme62=dark] .ft-sample b { color: var(--ft-ink); }
+.ft-sample span { color: var(--ft-ink2); font-size: 13px; }
+.ft-sample button { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; white-space: nowrap; }
+/* ダーク表示で白いまま残っていたホームの「作業を再開」カード */
+html[data-theme62=dark] .resumeCard54 { background: var(--ft-surface); border-color: var(--ft-line); color: var(--ft-ink); }
+html[data-theme62=dark] .resumeCard54 * { color: inherit; }
+html[data-theme62=dark] .resumeCard54 small, html[data-theme62=dark] .resumeCard54 p { color: var(--ft-ink2); }
+} /* @layer current */

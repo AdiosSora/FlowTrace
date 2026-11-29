@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><EnableWindowsTargeting>true</EnableWindowsTargeting></PropertyGroup>
+  <ItemGroup><PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12"/><PackageReference Include="Serilog" Version="4.4.0"/><Compile Include="../../src/TestEvidenceStudio/ProjectBackup.cs" Link="ProjectBackup.cs"/><Compile Include="../../src/TestEvidenceStudio/ProjectStore.cs" Link="ProjectStore.cs"/><Compile Include="../../src/TestEvidenceStudio/CaptureCleanup.cs" Link="CaptureCleanup.cs"/></ItemGroup>
+</Project>

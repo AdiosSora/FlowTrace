@@ -1,0 +1,22 @@
+Copyright (c) 2026 AdiosSora. All rights reserved.
+
+日本語
+
+このリポジトリの内容（ソースコード、文書、画像、サンプルなど）の著作権は、作者（GitHub: AdiosSora）にあります。
+作者は、複製、改変、再配布、利用を許諾しません。
+
+同梱している第三者の部品（src/TestEvidenceStudio/ui/vendor、tests/vendor、docs/外部ライブラリ.md に挙げたもの）は、
+それぞれのライセンスに従います。この表記は、第三者の部品には及びません。
+
+この表記は、GitHub の利用規約にもとづいて認められる扱いを制限するものではありません。
+
+English
+
+The copyright in the contents of this repository (source code, documents, images, samples and so on)
+belongs to the author (GitHub: AdiosSora).
+No permission is granted to copy, modify, redistribute or use them.
+
+Bundled third-party components (src/TestEvidenceStudio/ui/vendor, tests/vendor and those listed in
+docs/外部ライブラリ.md) remain under their own licenses. This notice does not apply to them.
+
+This notice does not limit anything that is permitted under the GitHub Terms of Service.
